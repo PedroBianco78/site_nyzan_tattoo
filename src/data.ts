@@ -41,7 +41,7 @@ export type Category = "anime" | "games" | "realismo" | "blackwork" | "delicadas
 export const CATEGORIES: { id: Category | "todos"; label: string; jp: string }[] = [
   { id: "todos", label: "Todos", jp: "全部" },
   { id: "anime", label: "Animes & Geek", jp: "アニメ" },
-  { id: "games", label: "Games", jp: "ゲーム" },
+  { id: "games", label: "Games & Pokémon", jp: "ゲーム" },
   { id: "realismo", label: "Realismo", jp: "写実" },
   { id: "blackwork", label: "Black Work", jp: "黒" },
   { id: "delicadas", label: "Delicadas", jp: "繊細" },
