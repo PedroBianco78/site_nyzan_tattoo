@@ -1,5 +1,6 @@
 import { ArrowDown, MapPin, MessageSquareText, Sparkles } from "lucide-react";
 import heroTigre from "@/assets/hero-tigre.webp";
+import tracoRosto from "@/assets/traco-rosto.webp";
 import { SITE } from "@/data";
 import { InkButton, InstagramIcon } from "./ui";
 
@@ -91,13 +92,15 @@ function HeroPanels() {
       </figure>
 
       {/* quadro pequeno */}
-      <div aria-hidden className="panel-alt absolute bottom-[4%] left-0 h-[24%] w-[34%] -rotate-3 border-[3px] border-paper bg-ink-2">
-        <div className="speedlines absolute inset-0 text-paper/20" />
-        <span className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="font-jp text-5xl font-black text-paper">線</span>
-          <span className="mt-1 text-[0.55rem] font-semibold tracking-[0.35em] text-paper/60 uppercase">o traço</span>
-        </span>
-      </div>
+      <figure className="absolute bottom-[2%] left-0 w-[40%] -rotate-3 [filter:drop-shadow(6px_6px_0_var(--c-paper))]">
+        <div className="panel-alt overflow-hidden border-[3px] border-ink bg-paper">
+          <img src={tracoRosto} alt="Desenho autoral de anime do Nyzan, em preto e vermelho" className="block aspect-[540/470] w-full object-cover" />
+        </div>
+        <figcaption className="absolute top-2 left-2 flex items-baseline gap-1.5 bg-ink px-2 py-1 text-paper">
+          <span className="font-jp text-lg leading-none font-black text-red">線</span>
+          <span className="text-[0.55rem] font-bold tracking-[0.25em] uppercase">o traço</span>
+        </figcaption>
+      </figure>
 
       {/* onomatopeias */}
       <span aria-hidden className="sfx absolute top-[16%] left-[-2%] -rotate-[10deg] text-6xl text-yellow md:text-7xl">Bzzz!</span>
