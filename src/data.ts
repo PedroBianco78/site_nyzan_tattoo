@@ -72,10 +72,10 @@ export const WORKS: Work[] = [
   { title: "Anime", category: "anime", shape: "square" },
 ];
 
-/** Destaque "Disponíveis" do Instagram: desenhos prontos (flash) esperando dono. */
+/** Destaque "Disponíveis" do Instagram: flashes que o Nyzan libera para escolher, com valor fixo. */
 export const FLASH = {
   title: "Desenhos disponíveis",
-  text: "Flashes prontos, criados pelo Nyzan e esperando dono. Escolheu? É só chamar e garantir o seu — cada desenho é tatuado uma vez só.",
+  text: "Flashes criados pelo Nyzan e liberados para você escolher, com valor fixo — sem esperar orçamento. Gostou de um? É só chamar e agendar.",
 };
 
 /** Fotos do estúdio (vazio = quadros "em breve"). */

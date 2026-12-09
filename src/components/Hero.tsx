@@ -1,4 +1,5 @@
 import { ArrowDown, MapPin, MessageSquareText, Sparkles } from "lucide-react";
+import heroTigre from "@/assets/hero-tigre.webp";
 import { SITE } from "@/data";
 import { InkButton, InstagramIcon } from "./ui";
 
@@ -72,33 +73,35 @@ export function Hero() {
 
 function HeroPanels() {
   return (
-    <div aria-hidden className="relative mx-auto aspect-[4/5] w-full max-w-md lg:max-w-none">
+    <div className="relative mx-auto aspect-[4/5] w-full max-w-md lg:max-w-none">
       {/* sol vermelho com retícula */}
-      <div className="absolute top-[8%] left-1/2 aspect-square w-[78%] -translate-x-1/2 rounded-full bg-red">
+      <div aria-hidden className="absolute top-[2%] right-[-6%] aspect-square w-[70%] rounded-full bg-red">
         <div className="halftone absolute inset-0 rounded-full text-ink/35 [mask-image:linear-gradient(200deg,transparent_35%,#000)]" />
       </div>
-      <div className="spin-slow absolute top-[8%] left-1/2 aspect-square w-[92%] -translate-x-1/2 -translate-y-[7%] rounded-full border-2 border-dashed border-paper/25" />
+      <div aria-hidden className="spin-slow absolute top-[-4%] right-[-12%] aspect-square w-[84%] rounded-full border-2 border-dashed border-paper/25" />
 
-      {/* quadro grande */}
-      <div className="absolute right-[4%] bottom-[6%] left-[14%] h-[52%] [filter:drop-shadow(8px_8px_0_var(--c-red))]">
-      <div className="panel relative h-full border-[3px] border-paper bg-ink-2">
-        <div className="speedlines absolute inset-0 text-paper/15" />
-        <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="font-jp text-7xl font-black text-paper md:text-8xl">線</span>
-          <span className="mt-1 text-[0.6rem] font-semibold tracking-[0.4em] text-paper/60 uppercase">o traço</span>
+      {/* foto principal: trabalho do Nyzan */}
+      <figure className="absolute top-[7%] right-[4%] w-[74%] rotate-2 [filter:drop-shadow(10px_10px_0_var(--c-red))]">
+        <div className="border-[3px] border-paper bg-ink">
+          <img src={heroTigre} alt="Tatuagem de tigre em realismo com flor vermelha, feita pelo Nyzan" className="block aspect-[910/1088] w-full object-cover" fetchPriority="high" />
         </div>
-      </div>
-      </div>
+        <figcaption className="absolute -bottom-4 right-4 border-2 border-ink bg-paper px-3 py-1 text-[0.65rem] font-bold tracking-[0.18em] text-ink uppercase shadow-[3px_3px_0_0_var(--c-ink)]">
+          Realismo <span className="font-jp text-red">写実</span>
+        </figcaption>
+      </figure>
 
       {/* quadro pequeno */}
-      <div className="panel-alt absolute top-[4%] left-0 h-[30%] w-[42%] -rotate-3 border-[3px] border-ink bg-paper">
-        <div className="halftone absolute inset-0 text-ink/25" />
-        <span className="absolute inset-0 flex items-center justify-center font-jp text-5xl font-black text-ink">色</span>
+      <div aria-hidden className="panel-alt absolute bottom-[4%] left-0 h-[24%] w-[34%] -rotate-3 border-[3px] border-paper bg-ink-2">
+        <div className="speedlines absolute inset-0 text-paper/20" />
+        <span className="absolute inset-0 flex flex-col items-center justify-center">
+          <span className="font-jp text-5xl font-black text-paper">線</span>
+          <span className="mt-1 text-[0.55rem] font-semibold tracking-[0.35em] text-paper/60 uppercase">o traço</span>
+        </span>
       </div>
 
       {/* onomatopeias */}
-      <span className="sfx absolute top-[34%] right-0 rotate-[10deg] text-6xl text-yellow md:text-7xl">Bzzz!</span>
-      <span className="sfx absolute bottom-0 left-[2%] -rotate-6 text-4xl text-cyan md:text-5xl">Zing!</span>
+      <span aria-hidden className="sfx absolute top-[16%] left-[-2%] -rotate-[10deg] text-6xl text-yellow md:text-7xl">Bzzz!</span>
+      <span aria-hidden className="sfx absolute right-[0%] bottom-[0%] -rotate-6 text-4xl text-cyan md:text-5xl">Zing!</span>
     </div>
   );
 }

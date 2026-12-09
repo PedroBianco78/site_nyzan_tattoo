@@ -90,7 +90,7 @@ export function Work() {
           <div className="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
             <div>
               <p className="flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-red uppercase">
-                <Tag className="size-4" /> Flash <span className="font-jp tracking-[0.15em] text-paper/50">フラッシュ</span>
+                <Tag className="size-4" /> Flash • valor fixo <span className="font-jp tracking-[0.15em] text-paper/50">フラッシュ</span>
               </p>
               <h3 className="mt-2 font-display text-4xl uppercase md:text-5xl">{FLASH.title}</h3>
               <p className="mt-3 max-w-xl text-paper/70">{FLASH.text}</p>
@@ -99,7 +99,7 @@ export function Work() {
               <InkButton href={SITE.instagramHref} external>
                 <InstagramIcon /> Ver os disponíveis
               </InkButton>
-              <InkButton href={whatsapp("Oi, Nyzan! Vi os desenhos disponíveis e quero garantir um.")} external variant="ghost">
+              <InkButton href={whatsapp("Oi, Nyzan! Vi os flashes disponíveis e quero agendar um.")} external variant="ghost">
                 Quero um desses
               </InkButton>
             </div>
