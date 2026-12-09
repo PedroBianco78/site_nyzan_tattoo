@@ -8,7 +8,7 @@ import estudioSessao from "@/assets/estudio-sessao.webp";
 export const SITE = {
   name: "Nyzan",
   brand: "Nyzan Tattoo",
-  tagline: "Tatuagem geek & anime",
+  tagline: "Anime, geek, realismo, dark e delicadas",
   city: "São Paulo — SP",
   neighborhood: "Bairro do Limão",
   whatsappNumber: "5511965972886",
@@ -89,7 +89,7 @@ export const PILLARS = [
     n: "01",
     jp: "線",
     title: "Fiel ao traço",
-    text: "Cada personagem respeita o estilo do anime, do mangá ou do game de origem — expressão, proporção e aquele detalhe que todo fã reconhece.",
+    text: "Seja um personagem de anime ou um tigre em realismo, cada peça respeita a referência — expressão, proporção e aquele detalhe que faz diferença."
   },
   {
     n: "02",

@@ -28,7 +28,7 @@ export function Work() {
                 Galeria de <span className="text-red">trabalhos</span>
               </>
             }
-            kicker="Animes, geek, games, dark, realismo e delicadas — cada peça criada para quem é fã de verdade."
+            kicker="Animes, geek, games, dark, realismo e delicadas — cada peça criada sob medida."
           />
 
           {/* filtro */}

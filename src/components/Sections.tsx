@@ -41,7 +41,7 @@ export function Studio() {
           />
           <Reveal delay={100}>
             <p className="text-lg leading-relaxed text-ink/75">
-              Um espaço pensado para quem vive a cultura geek: confortável, reservado e com todo o cuidado de biossegurança. É aqui, no{" "}
+              Um espaço confortável e reservado, com a cara do Nyzan — e todo o cuidado de biossegurança. É aqui, no{" "}
               <strong className="text-ink">{SITE.neighborhood}</strong>, que as suas ideias saem do papel e vão para a pele.
             </p>
             <a href={SITE.mapsHref} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 border-b-2 border-red pb-0.5 text-sm font-bold tracking-[0.16em] uppercase hover:text-red">
@@ -86,7 +86,7 @@ export function Artist() {
           <span className="sfx absolute -top-6 -right-2 rotate-12 text-5xl text-yellow">Yo!</span>
           <div className="absolute -bottom-5 -left-3 border-2 border-ink bg-paper px-4 py-2 text-ink shadow-[4px_4px_0_0_var(--c-cyan)]">
             <p className="font-display text-xl uppercase">Tatuador</p>
-            <p className="text-[0.65rem] font-semibold tracking-[0.2em] uppercase">Geek • Anime • Games</p>
+            <p className="text-[0.65rem] font-semibold tracking-[0.2em] uppercase">Anime • Realismo • Dark</p>
           </div>
         </Reveal>
 
@@ -103,10 +103,10 @@ export function Artist() {
           <Reveal delay={100}>
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-paper/75">
               <p>
-                Tatuador apaixonado por anime, mangá, games e tudo o que é cultura pop. O foco do trabalho é transformar personagens e momentos marcantes em
-                tatuagens com a mesma energia que eles têm na tela.
+                Tatuador versátil, apaixonado por anime, games e cultura pop — e que transita com a mesma segurança pelo realismo, pelo dark e pelas peças
+                delicadas.
               </p>
-              <p>Cada projeto é desenhado do zero, pensando no seu corpo, no estilo da obra e na história que você quer contar.</p>
+              <p>Seja um personagem favorito ou uma ideia só sua, cada projeto é desenhado do zero, pensando no seu corpo e na história que você quer contar.</p>
             </div>
           </Reveal>
 

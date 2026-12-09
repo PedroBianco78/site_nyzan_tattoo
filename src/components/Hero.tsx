@@ -30,13 +30,13 @@ export function Hero() {
             <span className="sr-only">{SITE.brand} — </span>
             <span className="glitch block font-display text-[clamp(5.5rem,22vw,13rem)] leading-[0.82] tracking-tight text-paper uppercase">Nyzan</span>
             <span className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <span className="font-display text-3xl tracking-wide text-red uppercase md:text-5xl">Tattoo geek</span>
-              <span className="outline-text font-display text-3xl tracking-wide text-paper uppercase md:text-5xl">&amp; anime</span>
+              <span className="font-display text-3xl tracking-wide text-red uppercase md:text-5xl">Tattoo artist</span>
+              <span className="outline-text font-display text-3xl tracking-wide text-paper uppercase md:text-5xl">São Paulo</span>
             </span>
           </h1>
 
           <p className="mt-7 max-w-lg text-lg leading-relaxed text-paper/75">
-            Seus personagens, sagas e games favoritos tatuados com traço fiel, cor viva e muito respeito pela obra original.
+            Do anime ao realismo, do dark ao delicado: cada tattoo criada sob medida, com traço firme e muito cuidado. Geek de coração — mas sem limite de estilo.
           </p>
 
           <ul className="mt-7 space-y-2.5 text-sm font-medium text-paper/85">
