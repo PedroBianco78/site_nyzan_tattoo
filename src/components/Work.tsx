@@ -24,7 +24,7 @@ export function Work() {
   const [showAll, setShowAll] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
 
-  const list = useMemo(() => WORKS.filter((w) => filter === "todos" || w.category === filter), [filter]);
+  const list = useMemo(() => WORKS.filter((w) => (filter === "todos" ? !w.repeat : w.category === filter)), [filter]);
   const visible = showAll ? list : list.slice(0, INITIAL);
   const cols = useColumns();
 
@@ -41,7 +41,7 @@ export function Work() {
                 Galeria de <span className="text-red">trabalhos</span>
               </>
             }
-            kicker="Animes, geek, games, Pokémon, realismo, black work, delicadas e homenagens — cada peça criada sob medida."
+            kicker="Animes, geek, games, Pokémon, realismo, black work, black & red, delicadas e homenagens — cada peça criada sob medida."
           />
 
           {/* filtro */}

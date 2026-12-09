@@ -92,7 +92,7 @@ export function Footer() {
       <div className="relative mx-auto grid max-w-site gap-10 px-5 md:grid-cols-3 md:px-8">
         <div>
           <Logo />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/60">Anime, geek, games, Pokémon, realismo, black work, delicadas e homenagens. Estúdio no {SITE.neighborhood} — SP.</p>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/60">Anime, geek, games, Pokémon, realismo, black work, black & red, delicadas e homenagens. Estúdio no {SITE.neighborhood} — SP.</p>
         </div>
         <div className="text-sm">
           <p className="text-xs font-bold tracking-[0.2em] text-red uppercase">Contato</p>
