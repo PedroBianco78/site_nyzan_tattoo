@@ -33,7 +33,7 @@ export const NAV = [
   { id: "contato", label: "Contato" },
 ];
 
-export const STYLES = ["Animes", "Geek", "Games", "Dark", "Realismo", "Delicadas", "Flash"];
+export const STYLES = ["Animes", "Geek", "Games", "Dark", "Realismo", "Delicadas"];
 
 export type Category = "anime" | "games" | "dark" | "realismo" | "delicadas";
 
@@ -72,10 +72,10 @@ export const WORKS: Work[] = [
   { title: "Anime", category: "anime", shape: "square" },
 ];
 
-/** Destaque "Disponíveis" do Instagram: flashes que o Nyzan libera para escolher, com valor fixo. */
+/** Destaque "Disponíveis" do Instagram: artes que o Nyzan quer tatuar para o portfólio, com valor mais baixo. */
 export const FLASH = {
-  title: "Desenhos disponíveis",
-  text: "Flashes criados pelo Nyzan e liberados para você escolher, com valor fixo — sem esperar orçamento. Gostou de um? É só chamar e agendar.",
+  title: "Artes disponíveis",
+  text: "Artes que o Nyzan está com vontade de tatuar para o portfólio — por isso saem com valor especial, mais em conta. Curtiu alguma? Chama antes que alguém leve.",
 };
 
 /** Fotos do estúdio (vazio = quadros "em breve"). */
@@ -115,4 +115,4 @@ export const STEPS = [
 export const BODY_PARTS = ["Braço", "Antebraço", "Mão", "Perna", "Panturrilha", "Costas", "Peito", "Costela", "Pescoço", "Outro"];
 export const SIZES = ["Pequena (até 10 cm)", "Média (10–20 cm)", "Grande (20 cm+)", "Fechamento", "Não sei ainda"];
 export const COLORS = ["Colorida", "Preto e cinza", "Tanto faz"];
-export const QUOTE_STYLES = ["Anime / Geek", "Games", "Dark", "Realismo", "Delicada", "Desenho disponível (flash)", "Outro"];
+export const QUOTE_STYLES = ["Anime / Geek", "Games", "Dark", "Realismo", "Delicada", "Arte disponível (valor especial)", "Outro"];
