@@ -1,4 +1,5 @@
 import { MapPin } from "lucide-react";
+import nyzanPhoto from "@/assets/nyzan.webp";
 import { PILLARS, SITE, STUDIO_PHOTOS, STYLES } from "@/data";
 import { cn, InkButton, InstagramIcon, PlaceholderPanel, Reveal, SectionHead } from "./ui";
 
@@ -77,9 +78,9 @@ export function Artist() {
         {/* retrato */}
         <Reveal className="relative mx-auto w-full max-w-sm lg:max-w-none">
           <div className="[filter:drop-shadow(10px_10px_0_var(--c-red))]">
-            <div className="panel relative aspect-[4/5] overflow-hidden bg-paper p-[3px]">
+            <div className="panel relative aspect-[10/9] overflow-hidden bg-paper p-[3px]">
               <div className="panel h-full overflow-hidden">
-                <PlaceholderPanel label="Foto do Nyzan" jp="作者" />
+                <img src={nyzanPhoto} alt="Nyzan, tatuador" className="h-full w-full object-cover object-top" />
               </div>
             </div>
           </div>
