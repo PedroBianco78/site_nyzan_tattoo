@@ -50,17 +50,16 @@ export function Studio() {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-[1.4fr_1fr] md:grid-rows-2 md:gap-5">
+        <div className="mx-auto mt-14 grid max-w-5xl items-start gap-10 sm:grid-cols-2 md:gap-14">
           {STUDIO_PHOTOS.map((p, i) => (
-            <Reveal
-              key={p.label}
-              delay={i * 90}
-              className={cn(
-                "overflow-hidden border-[3px] border-ink shadow-[6px_6px_0_0_var(--c-red)]",
-                i === 0 ? "col-span-2 aspect-[16/10] md:col-span-1 md:row-span-2 md:aspect-auto" : "aspect-square md:aspect-[16/10]",
-              )}
-            >
-              {p.src ? <img src={p.src} alt={p.label} loading="lazy" className="h-full w-full object-cover" /> : <PlaceholderPanel label={p.label} jp="写真" />}
+            <Reveal key={p.label} delay={i * 120} className={cn("relative", i === 1 && "sm:mt-20")}>
+              <div className={cn("aspect-[4/5] overflow-hidden border-[3px] border-ink shadow-[8px_8px_0_0_var(--c-red)]", i === 0 ? "-rotate-1" : "rotate-1")}>
+                {p.src ? <img src={p.src} alt={p.label} loading="lazy" className="h-full w-full object-cover" /> : <PlaceholderPanel label={p.label} jp="写真" />}
+              </div>
+              <span className={cn("absolute -bottom-4 flex items-baseline gap-2 border-2 border-ink bg-paper px-3 py-1.5 shadow-[3px_3px_0_0_var(--c-ink)]", i === 0 ? "left-4" : "right-4")}>
+                <span className="font-display text-lg uppercase">{p.label}</span>
+                <span className="font-jp text-xs font-bold text-red">{p.jp}</span>
+              </span>
             </Reveal>
           ))}
         </div>

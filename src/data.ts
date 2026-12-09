@@ -2,6 +2,9 @@
  * Conteúdo do site do Nyzan. Para trocar textos, contatos ou fotos, mexa só aqui.
  */
 
+import estudioSala from "@/assets/estudio-sala.webp";
+import estudioSessao from "@/assets/estudio-sessao.webp";
+
 export const SITE = {
   name: "Nyzan",
   brand: "Nyzan Tattoo",
@@ -67,10 +70,9 @@ export const WORKS: Work[] = [
 ];
 
 /** Fotos do estúdio (vazio = quadros "em breve"). */
-export const STUDIO_PHOTOS: { src?: string; label: string }[] = [
-  { label: "A sala de tatuagem" },
-  { label: "Recepção" },
-  { label: "Detalhes do estúdio" },
+export const STUDIO_PHOTOS: { src?: string; label: string; jp: string }[] = [
+  { src: estudioSala, label: "O estúdio", jp: "スタジオ" },
+  { src: estudioSessao, label: "Em sessão", jp: "仕事中" },
 ];
 
 export const PILLARS = [
