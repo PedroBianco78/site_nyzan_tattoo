@@ -1,0 +1,104 @@
+import { ArrowDown, MapPin, MessageSquareText, Sparkles } from "lucide-react";
+import { SITE } from "@/data";
+import { InkButton, InstagramIcon } from "./ui";
+
+export function Hero() {
+  return (
+    <section id="topo" className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-ink pt-28 pb-20 md:pt-32">
+      {/* fundo: linhas de velocidade + retícula */}
+      <div className="speedlines pointer-events-none absolute inset-0 -z-10 text-paper/[0.07]" />
+      <div className="halftone-lg pointer-events-none absolute inset-y-0 right-0 -z-10 w-2/3 text-red/20 [mask-image:linear-gradient(to_left,#000,transparent)]" />
+
+      {/* texto vertical em japonês */}
+      <p
+        aria-hidden
+        className="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 font-jp text-6xl font-black tracking-[0.2em] text-paper/[0.06] [writing-mode:vertical-rl] md:block lg:right-8 lg:text-8xl"
+      >
+        刺青アート
+      </p>
+
+      <div className="mx-auto grid w-full max-w-site items-center gap-14 px-5 md:px-8 lg:grid-cols-[1.15fr_1fr]">
+        <div>
+          {SITE.agendaAberta && (
+            <p className="pop inline-flex -rotate-[8deg] items-center gap-2 border-2 border-ink bg-yellow px-4 py-1.5 font-sfx text-2xl tracking-wider text-ink shadow-[4px_4px_0_0_var(--c-red)]">
+              <span className="blink size-2.5 rounded-full bg-red" /> Agenda aberta!
+            </p>
+          )}
+
+          <h1 className="mt-6">
+            <span className="sr-only">{SITE.brand} — </span>
+            <span className="glitch block font-display text-[clamp(5.5rem,22vw,13rem)] leading-[0.82] tracking-tight text-paper uppercase">Nyzan</span>
+            <span className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <span className="font-display text-3xl tracking-wide text-red uppercase md:text-5xl">Tattoo geek</span>
+              <span className="outline-text font-display text-3xl tracking-wide text-paper uppercase md:text-5xl">&amp; anime</span>
+            </span>
+          </h1>
+
+          <p className="mt-7 max-w-lg text-lg leading-relaxed text-paper/75">
+            Seus personagens, sagas e games favoritos tatuados com traço fiel, cor viva e muito respeito pela obra original.
+          </p>
+
+          <ul className="mt-7 space-y-2.5 text-sm font-medium text-paper/85">
+            <li className="flex items-center gap-3">
+              <Sparkles className="size-4 shrink-0 text-yellow" /> Agenda aberta
+            </li>
+            <li className="flex items-center gap-3">
+              <MapPin className="size-4 shrink-0 text-cyan" /> Estúdio no {SITE.neighborhood} — SP
+            </li>
+            <li className="flex items-center gap-3">
+              <MessageSquareText className="size-4 shrink-0 text-red" /> Orçamentos pela DM ou no botão abaixo
+            </li>
+          </ul>
+
+          <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+            <InkButton href="#orcamento">Pedir orçamento</InkButton>
+            <InkButton href={SITE.instagramDm} external variant="ghost">
+              <InstagramIcon /> Chamar na DM
+            </InkButton>
+          </div>
+        </div>
+
+        {/* composição de quadros de mangá */}
+        <HeroPanels />
+      </div>
+
+      <a href="#estilos" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-[0.65rem] font-semibold tracking-[0.3em] text-paper/50 uppercase md:flex [@media(max-height:760px)]:hidden">
+        Role
+        <ArrowDown className="size-4 animate-bounce" />
+      </a>
+    </section>
+  );
+}
+
+function HeroPanels() {
+  return (
+    <div aria-hidden className="relative mx-auto aspect-[4/5] w-full max-w-md lg:max-w-none">
+      {/* sol vermelho com retícula */}
+      <div className="absolute top-[8%] left-1/2 aspect-square w-[78%] -translate-x-1/2 rounded-full bg-red">
+        <div className="halftone absolute inset-0 rounded-full text-ink/35 [mask-image:linear-gradient(200deg,transparent_35%,#000)]" />
+      </div>
+      <div className="spin-slow absolute top-[8%] left-1/2 aspect-square w-[92%] -translate-x-1/2 -translate-y-[7%] rounded-full border-2 border-dashed border-paper/25" />
+
+      {/* quadro grande */}
+      <div className="absolute right-[4%] bottom-[6%] left-[14%] h-[52%] [filter:drop-shadow(8px_8px_0_var(--c-red))]">
+      <div className="panel relative h-full border-[3px] border-paper bg-ink-2">
+        <div className="speedlines absolute inset-0 text-paper/15" />
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <span className="font-jp text-7xl font-black text-paper md:text-8xl">線</span>
+          <span className="mt-1 text-[0.6rem] font-semibold tracking-[0.4em] text-paper/60 uppercase">o traço</span>
+        </div>
+      </div>
+      </div>
+
+      {/* quadro pequeno */}
+      <div className="panel-alt absolute top-[4%] left-0 h-[30%] w-[42%] -rotate-3 border-[3px] border-ink bg-paper">
+        <div className="halftone absolute inset-0 text-ink/25" />
+        <span className="absolute inset-0 flex items-center justify-center font-jp text-5xl font-black text-ink">色</span>
+      </div>
+
+      {/* onomatopeias */}
+      <span className="sfx absolute top-[34%] right-0 rotate-[10deg] text-6xl text-yellow md:text-7xl">Bzzz!</span>
+      <span className="sfx absolute bottom-0 left-[2%] -rotate-6 text-4xl text-cyan md:text-5xl">Zing!</span>
+    </div>
+  );
+}

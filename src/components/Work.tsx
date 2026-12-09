@@ -1,0 +1,154 @@
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { CATEGORIES, type Category, SITE, WORKS } from "@/data";
+import { cn, InkButton, InstagramIcon, PlaceholderPanel, Reveal, SectionHead } from "./ui";
+
+const INITIAL = 9;
+
+/** Cap. 03 — galeria de trabalhos com filtro e visualização ampliada. */
+export function Work() {
+  const [filter, setFilter] = useState<Category | "todos">("todos");
+  const [showAll, setShowAll] = useState(false);
+  const [open, setOpen] = useState<number | null>(null);
+
+  const list = useMemo(() => WORKS.filter((w) => filter === "todos" || w.category === filter), [filter]);
+  const visible = showAll ? list : list.slice(0, INITIAL);
+  const photos = visible.filter((w) => w.src);
+
+  return (
+    <section id="trabalhos" className="relative bg-paper py-24 text-ink md:py-32">
+      <div className="mx-auto max-w-site px-5 md:px-8">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHead
+            tone="light"
+            chapter="03"
+            jp="作品"
+            title={
+              <>
+                Galeria de <span className="text-red">trabalhos</span>
+              </>
+            }
+            kicker="Anime, mangá, games e cultura pop — cada peça criada para quem é fã de verdade."
+          />
+
+          {/* filtro */}
+          <Reveal delay={100}>
+            <div role="tablist" aria-label="Filtrar trabalhos" className="flex flex-wrap gap-2">
+              {CATEGORIES.map((c) => (
+                <button
+                  key={c.id}
+                  role="tab"
+                  aria-selected={filter === c.id}
+                  onClick={() => {
+                    setFilter(c.id);
+                    setShowAll(false);
+                  }}
+                  className={cn(
+                    "flex items-baseline gap-2 border-2 border-ink px-3.5 py-2 text-xs font-bold tracking-[0.14em] uppercase transition-[transform,background,color]",
+                    filter === c.id ? "bg-ink text-paper shadow-[3px_3px_0_0_var(--c-red)]" : "bg-transparent hover:-translate-y-0.5",
+                  )}
+                >
+                  {c.label}
+                  <span className={cn("font-jp text-[0.6rem]", filter === c.id ? "text-red" : "text-ink/40")}>{c.jp}</span>
+                </button>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+
+        {/* grade estilo página de mangá */}
+        <ul className="mt-12 grid grid-flow-dense auto-rows-[11rem] grid-cols-2 gap-3 md:auto-rows-[14rem] md:grid-cols-3 md:gap-4">
+          {visible.map((w, i) => (
+            <Reveal
+              as="li"
+              key={`${filter}-${w.title}`}
+              delay={(i % 3) * 80}
+              className={cn(
+                "group relative overflow-hidden border-[3px] border-ink bg-ink",
+                w.shape === "tall" && "row-span-2",
+                w.shape === "wide" && "col-span-2",
+              )}
+            >
+              {w.src ? (
+                <button type="button" onClick={() => setOpen(photos.indexOf(w))} className="block h-full w-full" aria-label={`Ampliar: ${w.title}`}>
+                  <img src={w.src} alt={w.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                </button>
+              ) : (
+                <PlaceholderPanel label="Foto em breve" jp={CATEGORIES.find((c) => c.id === w.category)?.jp} />
+              )}
+              <span className="pointer-events-none absolute bottom-0 left-0 max-w-[90%] bg-ink px-2.5 py-1 text-[0.65rem] font-bold tracking-[0.14em] text-paper uppercase">
+                {w.title}
+              </span>
+            </Reveal>
+          ))}
+        </ul>
+
+        <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          {list.length > INITIAL && !showAll && (
+            <InkButton variant="paper" onClick={() => setShowAll(true)}>
+              Ver mais
+            </InkButton>
+          )}
+          <a href={SITE.instagramHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 border-b-2 border-red pb-0.5 text-sm font-bold tracking-[0.16em] uppercase hover:text-red">
+            <InstagramIcon className="size-4" /> Mais trabalhos no Instagram
+          </a>
+        </div>
+      </div>
+
+      {open !== null && photos[open] && <Lightbox items={photos} index={open} onChange={setOpen} />}
+    </section>
+  );
+}
+
+function Lightbox({ items, index, onChange }: { items: typeof WORKS; index: number; onChange: (i: number | null) => void }) {
+  const go = useCallback((d: number) => onChange((index + d + items.length) % items.length), [index, items.length, onChange]);
+  const [touch, setTouch] = useState<number | null>(null);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onChange(null);
+      if (e.key === "ArrowRight") go(1);
+      if (e.key === "ArrowLeft") go(-1);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [go, onChange]);
+
+  const w = items[index];
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={w.title}
+      className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-ink/95 p-4"
+      onClick={() => onChange(null)}
+      onTouchStart={(e) => setTouch(e.touches[0].clientX)}
+      onTouchEnd={(e) => {
+        if (touch === null) return;
+        const dx = e.changedTouches[0].clientX - touch;
+        if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+        setTouch(null);
+      }}
+    >
+      <button type="button" className="absolute top-4 right-4 text-paper" aria-label="Fechar" onClick={() => onChange(null)}>
+        <X className="size-8" />
+      </button>
+      <img src={w.src} alt={w.title} className="max-h-[78svh] max-w-full border-[3px] border-paper object-contain shadow-[8px_8px_0_0_var(--c-red)]" onClick={(e) => e.stopPropagation()} />
+      <p className="mt-5 font-display text-xl tracking-wide text-paper uppercase">{w.title}</p>
+      {items.length > 1 && (
+        <div className="mt-4 flex gap-4" onClick={(e) => e.stopPropagation()}>
+          <button type="button" onClick={() => go(-1)} className="border-2 border-paper p-2 text-paper" aria-label="Anterior">
+            <ChevronLeft />
+          </button>
+          <button type="button" onClick={() => go(1)} className="border-2 border-paper p-2 text-paper" aria-label="Próxima">
+            <ChevronRight />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

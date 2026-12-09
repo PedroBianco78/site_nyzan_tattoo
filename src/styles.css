@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/* ---------- Paleta e tipografia (mangá: tinta, papel, vermelho e neon) ---------- */
+:root {
+  --c-ink: #0b0b0f;
+  --c-ink-2: #16161d;
+  --c-paper: #f2ede4;
+  --c-paper-2: #e6dfd2;
+  --c-red: #ff2e4d;
+  --c-cyan: #22e3ff;
+  --c-yellow: #ffd400;
+  --c-muted: #9a97a3;
+}
+
+@theme inline {
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-paper: var(--c-paper);
+  --color-paper-2: var(--c-paper-2);
+  --color-red: var(--c-red);
+  --color-cyan: var(--c-cyan);
+  --color-yellow: var(--c-yellow);
+  --color-muted: var(--c-muted);
+
+  --font-display: "Anton", "Impact", sans-serif;
+  --font-sfx: "Bangers", "Anton", sans-serif;
+  --font-jp: "Noto Sans JP", sans-serif;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+
+  --container-site: 84rem;
+}
+
+/* (no Tailwind v4, hover: já só vale em aparelhos com mouse) */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--c-ink);
+}
+body {
+  @apply bg-ink font-sans text-paper antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+::selection {
+  background: var(--c-red);
+  color: var(--c-paper);
+}
+
+/* ---------- Texturas de mangá ---------- */
+
+/* retícula (meio-tom) */
+@utility halftone {
+  background-image: radial-gradient(circle at center, currentColor 1.1px, transparent 1.6px);
+  background-size: 9px 9px;
+}
+@utility halftone-lg {
+  background-image: radial-gradient(circle at center, currentColor 2px, transparent 2.6px);
+  background-size: 14px 14px;
+}
+
+/* linhas de velocidade irradiando do centro */
+@utility speedlines {
+  background: repeating-conic-gradient(from 0deg at 50% 50%, currentColor 0deg 0.7deg, transparent 0.7deg 6deg);
+  -webkit-mask-image: radial-gradient(circle at center, transparent 22%, #000 70%);
+  mask-image: radial-gradient(circle at center, transparent 22%, #000 70%);
+}
+
+/* quadro de mangá com cantos cortados em diagonal */
+@utility panel {
+  clip-path: polygon(0 3%, 100% 0, 100% 97%, 0 100%);
+}
+@utility panel-alt {
+  clip-path: polygon(0 0, 100% 3%, 100% 100%, 0 97%);
+}
+
+/* sombra "de tinta": bloco sólido deslocado */
+@utility ink-shadow {
+  box-shadow: 6px 6px 0 0 var(--c-red);
+}
+@utility ink-shadow-paper {
+  box-shadow: 6px 6px 0 0 var(--c-paper);
+}
+
+/* texto vazado (só contorno) */
+@utility outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.2px currentColor;
+  @media (width >= 48rem) {
+    -webkit-text-stroke: 2px currentColor;
+  }
+}
+
+/* onomatopeia de mangá */
+@utility sfx {
+  font-family: var(--font-sfx);
+  letter-spacing: 0.04em;
+  -webkit-text-stroke: 1.5px var(--c-ink);
+  paint-order: stroke fill;
+}
+
+/* ---------- Animações ---------- */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+@keyframes glitch {
+  0%, 92%, 100% { transform: none; text-shadow: 4px 4px 0 var(--c-red); }
+  93% { transform: translate(-3px, 1px) skewX(-6deg); text-shadow: -4px 0 0 var(--c-cyan), 4px 0 0 var(--c-red); }
+  95% { transform: translate(3px, -1px) skewX(4deg); text-shadow: 4px 0 0 var(--c-cyan), -4px 0 0 var(--c-red); }
+  97% { transform: translate(-1px, 0); text-shadow: 4px 4px 0 var(--c-red); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes pop {
+  0% { transform: scale(0.6) rotate(-12deg); opacity: 0; }
+  70% { transform: scale(1.08) rotate(-6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+}
+
+.marquee-track { animation: marquee 32s linear infinite; }
+.glitch { animation: glitch 6s steps(1) infinite; }
+.blink { animation: blink 1.4s ease-in-out infinite; }
+.spin-slow { animation: spin-slow 40s linear infinite; }
+.pop { animation: pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
+
+/* revelar ao rolar */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
