@@ -6,6 +6,18 @@ import { cn, InkButton, InstagramIcon, PlaceholderPanel, Reveal, SectionHead } f
 
 const INITIAL = 12;
 
+/** Número de colunas do mosaico conforme a largura da tela. */
+function useColumns() {
+  const get = () => (typeof window === "undefined" ? 2 : window.innerWidth >= 1280 ? 4 : window.innerWidth >= 768 ? 3 : 2);
+  const [cols, setCols] = useState(get);
+  useEffect(() => {
+    const on = () => setCols(get());
+    window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
+  }, []);
+  return cols;
+}
+
 /** Cap. 03 — galeria de trabalhos com filtro e visualização ampliada. */
 export function Work() {
   const [filter, setFilter] = useState<Category | "todos">("todos");
@@ -14,6 +26,7 @@ export function Work() {
 
   const list = useMemo(() => WORKS.filter((w) => filter === "todos" || w.category === filter), [filter]);
   const visible = showAll ? list : list.slice(0, INITIAL);
+  const cols = useColumns();
 
   return (
     <section id="trabalhos" className="relative bg-paper py-24 text-ink md:py-32">
@@ -28,7 +41,7 @@ export function Work() {
                 Galeria de <span className="text-red">trabalhos</span>
               </>
             }
-            kicker="Animes, geek, games, dark, realismo e delicadas — cada peça criada sob medida."
+            kicker="Animes, geek, games, dark, realismo, black work, delicadas e homenagens — cada peça criada sob medida."
           />
 
           {/* filtro */}
@@ -58,16 +71,23 @@ export function Work() {
 
         {/* mosaico: cada foto na proporção original */}
         {visible.length > 0 ? (
-          <ul key={filter} className="mt-12 columns-2 gap-3 md:columns-3 md:gap-4 xl:columns-4">
-            {visible.map((w, i) => (
-              <Reveal as="li" key={w.src} delay={(i % 3) * 80} className="group relative mb-3 break-inside-avoid overflow-hidden border-[3px] border-ink bg-ink md:mb-4">
-                <button type="button" onClick={() => setOpen(i)} className="block w-full" aria-label={`Ampliar: ${w.title}`}>
-                  <img src={w.src} alt={`Tatuagem — ${w.title}`} loading="lazy" className="block w-full transition-transform duration-500 group-hover:scale-[1.04]" />
-                </button>
-                <span className="pointer-events-none absolute bottom-0 left-0 bg-ink px-2.5 py-1 text-[0.65rem] font-bold tracking-[0.14em] text-paper uppercase">{w.title}</span>
-              </Reveal>
+          <div key={filter} className="mt-12 flex items-start gap-3 md:gap-4">
+            {/* distribui lado a lado (foto 1 na coluna 1, foto 2 na coluna 2…), para o topo misturar os estilos */}
+            {Array.from({ length: cols }, (_, c) => (
+              <ul key={c} className="flex min-w-0 flex-1 flex-col gap-3 md:gap-4">
+                {visible.map((w, i) =>
+                  i % cols !== c ? null : (
+                    <Reveal as="li" key={w.src} delay={c * 80} className="group relative overflow-hidden border-[3px] border-ink bg-ink">
+                      <button type="button" onClick={() => setOpen(i)} className="block w-full" aria-label={`Ampliar: ${w.title}`}>
+                        <img src={w.src} alt={`Tatuagem — ${w.title}`} loading="lazy" className="block w-full transition-transform duration-500 group-hover:scale-[1.04]" />
+                      </button>
+                      <span className="pointer-events-none absolute bottom-0 left-0 bg-ink px-2.5 py-1 text-[0.65rem] font-bold tracking-[0.14em] text-paper uppercase">{w.title}</span>
+                    </Reveal>
+                  ),
+                )}
+              </ul>
             ))}
-          </ul>
+          </div>
         ) : (
           <div className="mt-12 grid h-72 place-items-center overflow-hidden border-[3px] border-ink">
             <PlaceholderPanel tone="light" label="Fotos chegando — enquanto isso, veja no Instagram" jp={CATEGORIES.find((c) => c.id === filter)?.jp} />

@@ -8,7 +8,7 @@ import estudioSessao from "@/assets/estudio-sessao.webp";
 export const SITE = {
   name: "Nyzan",
   brand: "Nyzan Tattoo",
-  tagline: "Anime, geek, realismo, dark e delicadas",
+  tagline: "Anime, geek, realismo, black work, dark, delicadas e homenagens",
   city: "São Paulo — SP",
   neighborhood: "Bairro do Limão",
   whatsappNumber: "5511965972886",
@@ -33,9 +33,9 @@ export const NAV = [
   { id: "contato", label: "Contato" },
 ];
 
-export const STYLES = ["Animes", "Geek", "Games", "Dark", "Realismo", "Delicadas"];
+export const STYLES = ["Animes", "Geek", "Games", "Dark", "Realismo", "Black Work", "Delicadas", "Homenagens"];
 
-export type Category = "anime" | "games" | "dark" | "realismo" | "delicadas";
+export type Category = "anime" | "games" | "dark" | "realismo" | "blackwork" | "delicadas" | "homenagens";
 
 /** Os mesmos estilos que o Nyzan destaca nos stories do Instagram. */
 export const CATEGORIES: { id: Category | "todos"; label: string; jp: string }[] = [
@@ -44,7 +44,9 @@ export const CATEGORIES: { id: Category | "todos"; label: string; jp: string }[]
   { id: "games", label: "Games", jp: "ゲーム" },
   { id: "dark", label: "Dark", jp: "闇" },
   { id: "realismo", label: "Realismo", jp: "写実" },
+  { id: "blackwork", label: "Black Work", jp: "黒" },
   { id: "delicadas", label: "Delicadas", jp: "繊細" },
+  { id: "homenagens", label: "Homenagens", jp: "想い" },
 ];
 
 export type Work = { title: string; category: Category; src: string };
@@ -64,7 +66,8 @@ for (const [path, src] of Object.entries(files).sort(([x], [y]) => x.localeCompa
 
 /** Em "Todos", os estilos aparecem intercalados (um de cada vez). */
 export const WORKS: Work[] = (() => {
-  const lists = [...byCategory.values()];
+  const order: Category[] = ["anime", "realismo", "blackwork", "games", "dark", "homenagens", "delicadas"];
+  const lists = order.map((c) => byCategory.get(c) ?? []).filter((l) => l.length);
   const out: Work[] = [];
   for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (l[i]) out.push(l[i]);
   return out;
@@ -113,4 +116,4 @@ export const STEPS = [
 export const BODY_PARTS = ["Braço", "Antebraço", "Mão", "Perna", "Panturrilha", "Costas", "Peito", "Costela", "Pescoço", "Outro"];
 export const SIZES = ["Pequena (até 10 cm)", "Média (10–20 cm)", "Grande (20 cm+)", "Fechamento", "Não sei ainda"];
 export const COLORS = ["Colorida", "Preto e cinza", "Tanto faz"];
-export const QUOTE_STYLES = ["Anime / Geek", "Games", "Dark", "Realismo", "Delicada", "Arte disponível (valor especial)", "Outro"];
+export const QUOTE_STYLES = ["Anime / Geek", "Games", "Dark", "Realismo", "Black Work", "Delicada", "Homenagem", "Arte disponível (valor especial)", "Outro"];
