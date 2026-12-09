@@ -1,4 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#0b0b0f"/>
-  <path d="M8 56 L8 8 L24 8 L40 36 L40 8 L56 8 L56 56 L40 56 L24 28 L24 56 Z" fill="#ff2e4d" stroke="#f2ede4" stroke-width="2.5" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <circle cx="5.5" cy="5.5" r="2.4" fill="#0b0b0f" />
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0.45" stop-color="#fff" stop-opacity="0" />
+      <stop offset="1" stop-color="#fff" stop-opacity="1" />
+    </linearGradient>
+    <mask id="halfmask"><rect width="512" height="512" fill="url(#fade)" /></mask>
+    <clipPath id="sun"><circle cx="256" cy="256" r="226" /></clipPath>
+    <path id="ringTop" d="M 56 256 A 200 200 0 0 1 456 256" />
+    <path id="ringBottom" d="M 40 256 A 216 216 0 0 0 472 256" />
+  </defs>
+
+  <!-- anel externo -->
+  <circle cx="256" cy="256" r="248" fill="#0b0b0f" />
+  <circle cx="256" cy="256" r="240" fill="none" stroke="#f2ede4" stroke-width="4" />
+  
+
+  <!-- sol vermelho com retícula -->
+  <circle cx="256" cy="256" r="226" fill="#ff2e4d" />
+  <g clip-path="url(#sun)">
+    <rect width="512" height="512" fill="url(#dots)" opacity="0.55" mask="url(#halfmask)" />
+    <!-- linhas de velocidade -->
+    <g stroke="#0b0b0f" stroke-width="3" opacity="0.18">
+      <line x1="256" y1="256" x2="60" y2="120" /><line x1="256" y1="256" x2="80" y2="60" />
+      <line x1="256" y1="256" x2="460" y2="110" /><line x1="256" y1="256" x2="430" y2="60" />
+      <line x1="256" y1="256" x2="470" y2="300" /><line x1="256" y1="256" x2="40" y2="290" />
+    </g>
+  </g>
+
+  <!-- N: sombra de tinta, letra em papel, contorno grosso -->
+  <g transform="translate(256 262) scale(1.32) translate(-264 -262)">
+    <polygon points="182,362 206,160 254,160 300,276 314,160 362,160 338,362 292,362 246,246 230,362" fill="#0b0b0f" transform="translate(12 12)" />
+    <polygon points="182,362 206,160 254,160 300,276 314,160 362,160 338,362 292,362 246,246 230,362" fill="#f2ede4" stroke="#0b0b0f" stroke-width="10" stroke-linejoin="round" />
+    <!-- corte diagonal: golpe afinado nas pontas que "abre" a letra -->
+    <polygon points="120,346 257,243 412,160 273,267" fill="#ff2e4d" stroke="#0b0b0f" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- gota de tinta na ponta do corte -->
+  <path transform="translate(256 262) scale(1.32) translate(-264 -262)" d="M 112 356 C 101 371 96 380 96 389 A 16 16 0 0 0 128 389 C 128 380 123 371 112 356 Z" fill="#0b0b0f" stroke="#f2ede4" stroke-width="3.5" />
+
+  </svg>

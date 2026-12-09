@@ -5,7 +5,8 @@ import { cn, InstagramIcon } from "./ui";
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <a href="#topo" className={cn("group flex items-baseline gap-2", className)} aria-label={`${SITE.brand} — início`}>
+    <a href="#topo" className={cn("group flex items-center gap-2.5", className)} aria-label={`${SITE.brand} — início`}>
+      <img src="/favicon.svg" alt="" className="size-10 transition-transform duration-300 group-hover:rotate-[-12deg]" />
       <span className="font-display text-3xl leading-none tracking-wide text-paper uppercase [text-shadow:3px_3px_0_var(--c-red)]">Nyzan</span>
       <span className="font-jp text-[0.65rem] font-bold tracking-[0.25em] text-red">タトゥー</span>
     </a>
