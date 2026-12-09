@@ -1,6 +1,6 @@
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Tag, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { CATEGORIES, type Category, SITE, WORKS } from "@/data";
+import { CATEGORIES, type Category, FLASH, SITE, whatsapp, WORKS } from "@/data";
 import { cn, InkButton, InstagramIcon, PlaceholderPanel, Reveal, SectionHead } from "./ui";
 
 const INITIAL = 9;
@@ -28,7 +28,7 @@ export function Work() {
                 Galeria de <span className="text-red">trabalhos</span>
               </>
             }
-            kicker="Anime, mangá, games e cultura pop — cada peça criada para quem é fã de verdade."
+            kicker="Animes, geek, games, dark, realismo e delicadas — cada peça criada para quem é fã de verdade."
           />
 
           {/* filtro */}
@@ -61,7 +61,7 @@ export function Work() {
           {visible.map((w, i) => (
             <Reveal
               as="li"
-              key={`${filter}-${w.title}`}
+              key={`${filter}-${i}`}
               delay={(i % 3) * 80}
               className={cn(
                 "group relative overflow-hidden border-[3px] border-ink bg-ink",
@@ -82,6 +82,29 @@ export function Work() {
             </Reveal>
           ))}
         </ul>
+
+        {/* destaque "Disponíveis" */}
+        <Reveal className="relative mt-16 overflow-hidden border-[3px] border-ink bg-ink p-7 text-paper shadow-[8px_8px_0_0_var(--c-red)] md:p-10">
+          <div className="speedlines pointer-events-none absolute inset-0 text-paper/[0.06]" />
+          <span className="sfx absolute top-4 right-5 rotate-6 text-4xl text-yellow md:top-8 md:right-auto md:left-[52%] md:text-6xl">Livre!</span>
+          <div className="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+            <div>
+              <p className="flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-red uppercase">
+                <Tag className="size-4" /> Flash <span className="font-jp tracking-[0.15em] text-paper/50">フラッシュ</span>
+              </p>
+              <h3 className="mt-2 font-display text-4xl uppercase md:text-5xl">{FLASH.title}</h3>
+              <p className="mt-3 max-w-xl text-paper/70">{FLASH.text}</p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
+              <InkButton href={SITE.instagramHref} external>
+                <InstagramIcon /> Ver os disponíveis
+              </InkButton>
+              <InkButton href={whatsapp("Oi, Nyzan! Vi os desenhos disponíveis e quero garantir um.")} external variant="ghost">
+                Quero um desses
+              </InkButton>
+            </div>
+          </div>
+        </Reveal>
 
         <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
           {list.length > INITIAL && !showAll && (

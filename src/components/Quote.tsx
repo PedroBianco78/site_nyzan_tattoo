@@ -1,6 +1,6 @@
 import { Send } from "lucide-react";
 import { type FormEvent, useState } from "react";
-import { BODY_PARTS, COLORS, SITE, SIZES, STEPS, whatsapp } from "@/data";
+import { BODY_PARTS, COLORS, QUOTE_STYLES, SITE, SIZES, STEPS, whatsapp } from "@/data";
 import { cn, InkButton, InstagramIcon, Reveal, SectionHead, WhatsIcon } from "./ui";
 
 /** Cap. 04 — como funciona + formulário que monta a mensagem de orçamento no WhatsApp. */
@@ -73,6 +73,7 @@ const label = "mb-2 block text-xs font-bold tracking-[0.16em] uppercase";
 
 function QuoteForm() {
   const [name, setName] = useState("");
+  const [style, setStyle] = useState("");
   const [idea, setIdea] = useState("");
   const [part, setPart] = useState("");
   const [size, setSize] = useState("");
@@ -86,6 +87,7 @@ function QuoteForm() {
       `Oi, Nyzan! Vim pelo site e queria um orçamento de tattoo.`,
       ``,
       ...(name.trim() ? [`*Nome:* ${name.trim()}`] : []),
+      ...(style ? [`*Estilo:* ${style}`] : []),
       `*Ideia:* ${idea.trim()}`,
       ...(part ? [`*Local do corpo:* ${part}`] : []),
       ...(size ? [`*Tamanho:* ${size}`] : []),
@@ -108,6 +110,11 @@ function QuoteForm() {
             Seu nome
           </label>
           <input id="q-name" value={name} onChange={(e) => setName(e.target.value)} className={field} placeholder="Como podemos te chamar?" autoComplete="given-name" />
+        </div>
+
+        <div>
+          <span className={label}>Estilo</span>
+          <Chips name="Estilo" options={QUOTE_STYLES} value={style} onChange={setStyle} />
         </div>
 
         <div>

@@ -33,15 +33,18 @@ export const NAV = [
   { id: "contato", label: "Contato" },
 ];
 
-export const STYLES = ["Anime", "Mangá", "Games", "Geek", "Cultura pop", "Blackwork", "Colorido", "Fine line"];
+export const STYLES = ["Animes", "Geek", "Games", "Dark", "Realismo", "Delicadas", "Flash"];
 
-export type Category = "anime" | "geek" | "games";
+export type Category = "anime" | "games" | "dark" | "realismo" | "delicadas";
 
+/** Os mesmos estilos que o Nyzan destaca nos stories do Instagram. */
 export const CATEGORIES: { id: Category | "todos"; label: string; jp: string }[] = [
   { id: "todos", label: "Todos", jp: "全部" },
-  { id: "anime", label: "Anime & Mangá", jp: "アニメ" },
-  { id: "geek", label: "Geek & Pop", jp: "オタク" },
+  { id: "anime", label: "Animes & Geek", jp: "アニメ" },
   { id: "games", label: "Games", jp: "ゲーム" },
+  { id: "dark", label: "Dark", jp: "闇" },
+  { id: "realismo", label: "Realismo", jp: "写実" },
+  { id: "delicadas", label: "Delicadas", jp: "繊細" },
 ];
 
 export type Work = {
@@ -58,16 +61,22 @@ export type Work = {
  * Para cada foto: import foto from "@/assets/trabalhos/arquivo.webp" e use { title, category, src: foto }.
  */
 export const WORKS: Work[] = [
-  { title: "Fechamento anime", category: "anime", shape: "tall" },
-  { title: "Personagem de game", category: "games", shape: "square" },
-  { title: "Cena de mangá", category: "anime", shape: "square" },
-  { title: "Cultura pop", category: "geek", shape: "wide" },
-  { title: "Retrato anime colorido", category: "anime", shape: "tall" },
-  { title: "Pixel art", category: "games", shape: "square" },
-  { title: "Fine line geek", category: "geek", shape: "square" },
-  { title: "Blackwork mangá", category: "anime", shape: "tall" },
-  { title: "Clássico dos consoles", category: "games", shape: "square" },
+  { title: "Anime", category: "anime", shape: "tall" },
+  { title: "Games", category: "games", shape: "square" },
+  { title: "Dark", category: "dark", shape: "square" },
+  { title: "Geek", category: "anime", shape: "wide" },
+  { title: "Realismo", category: "realismo", shape: "tall" },
+  { title: "Delicada", category: "delicadas", shape: "square" },
+  { title: "Games", category: "games", shape: "square" },
+  { title: "Dark", category: "dark", shape: "tall" },
+  { title: "Anime", category: "anime", shape: "square" },
 ];
+
+/** Destaque "Disponíveis" do Instagram: desenhos prontos (flash) esperando dono. */
+export const FLASH = {
+  title: "Desenhos disponíveis",
+  text: "Flashes prontos, criados pelo Nyzan e esperando dono. Escolheu? É só chamar e garantir o seu — cada desenho é tatuado uma vez só.",
+};
 
 /** Fotos do estúdio (vazio = quadros "em breve"). */
 export const STUDIO_PHOTOS: { src?: string; label: string; jp: string }[] = [
@@ -106,3 +115,4 @@ export const STEPS = [
 export const BODY_PARTS = ["Braço", "Antebraço", "Mão", "Perna", "Panturrilha", "Costas", "Peito", "Costela", "Pescoço", "Outro"];
 export const SIZES = ["Pequena (até 10 cm)", "Média (10–20 cm)", "Grande (20 cm+)", "Fechamento", "Não sei ainda"];
 export const COLORS = ["Colorida", "Preto e cinza", "Tanto faz"];
+export const QUOTE_STYLES = ["Anime / Geek", "Games", "Dark", "Realismo", "Delicada", "Desenho disponível (flash)", "Outro"];
