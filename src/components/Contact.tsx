@@ -90,7 +90,7 @@ export function Footer() {
       </p>
       <div className="relative mx-auto grid max-w-site gap-10 px-5 md:grid-cols-3 md:px-8">
         <div>
-          <img src="/brand/logo-personagem.webp" alt={SITE.brand} width={1040} height={460} className="w-80" loading="lazy" />
+          <img src="/brand/logo-horizontal.webp" alt={SITE.brand} width={960} height={400} className="w-64" loading="lazy" />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/60">Anime, geek, games, realismo, dark e delicadas. Estúdio no {SITE.neighborhood} — SP.</p>
         </div>
         <div className="text-sm">
