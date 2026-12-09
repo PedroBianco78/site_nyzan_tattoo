@@ -33,9 +33,9 @@ export const NAV = [
   { id: "contato", label: "Contato" },
 ];
 
-export const STYLES = ["Animes", "Geek", "Games", "Pokémon", "Realismo", "Black Work", "Black & Red", "Delicadas", "Homenagens"];
+export const STYLES = ["Animes", "Geek", "Games", "Pokémon", "Realismo", "Black Work", "Black & Red", "Delicadas", "Homenagens", "Flashs"];
 
-export type Category = "anime" | "games" | "pokemon" | "realismo" | "blackwork" | "blackred" | "delicadas" | "homenagens";
+export type Category = "anime" | "games" | "pokemon" | "realismo" | "blackwork" | "blackred" | "delicadas" | "homenagens" | "flash";
 
 /** Os mesmos estilos que o Nyzan destaca nos stories do Instagram. */
 export const CATEGORIES: { id: Category | "todos"; label: string; jp: string }[] = [
@@ -48,13 +48,14 @@ export const CATEGORIES: { id: Category | "todos"; label: string; jp: string }[]
   { id: "blackred", label: "Black & Red", jp: "赤黒" },
   { id: "delicadas", label: "Delicadas", jp: "繊細" },
   { id: "homenagens", label: "Homenagens", jp: "想い" },
+  { id: "flash", label: "Flashs", jp: "フラッシュ" },
 ];
 
 export type Work = { title: string; category: Category; src: string; /** mesma foto já aparece em outro estilo (não repete em "Todos") */ repeat?: boolean };
 
 /**
  * Trabalhos da galeria: lidos automaticamente de src/assets/trabalhos/<categoria>/*.webp
- * (a pasta define o filtro: anime, games, pokemon, realismo, blackwork, blackred, delicadas ou homenagens).
+ * (a pasta define o filtro: anime, games, pokemon, realismo, blackwork, blackred, delicadas, homenagens ou flash).
  */
 import repetidas from "./assets/trabalhos/repetidas.json";
 const repeated = new Set<string>(repetidas);
@@ -71,7 +72,7 @@ for (const [path, src] of Object.entries(files).sort(([x], [y]) => x.localeCompa
 
 /** Em "Todos", os estilos aparecem intercalados (um de cada vez). */
 export const WORKS: Work[] = (() => {
-  const order: Category[] = ["anime", "realismo", "blackred", "blackwork", "pokemon", "games", "homenagens", "delicadas"];
+  const order: Category[] = ["anime", "realismo", "blackred", "blackwork", "pokemon", "games", "homenagens", "delicadas", "flash"];
   const lists = order.map((c) => byCategory.get(c) ?? []).filter((l) => l.length);
   const out: Work[] = [];
   for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (l[i]) out.push(l[i]);
