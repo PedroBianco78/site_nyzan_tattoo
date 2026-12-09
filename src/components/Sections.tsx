@@ -87,7 +87,7 @@ export function Artist() {
           <span className="sfx absolute -top-6 -right-2 rotate-12 text-5xl text-yellow">Yo!</span>
           <div className="absolute -bottom-5 -left-3 border-2 border-ink bg-paper px-4 py-2 text-ink shadow-[4px_4px_0_0_var(--c-cyan)]">
             <p className="font-display text-xl uppercase">Tatuador</p>
-            <p className="text-[0.65rem] font-semibold tracking-[0.2em] uppercase">Anime • Realismo • Dark</p>
+            <p className="text-[0.65rem] font-semibold tracking-[0.2em] uppercase">Anime • Realismo • Black Work</p>
           </div>
         </Reveal>
 
@@ -104,7 +104,7 @@ export function Artist() {
           <Reveal delay={100}>
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-paper/75">
               <p>
-                Tatuador versátil, apaixonado por anime, games e cultura pop — e que transita com a mesma segurança pelo realismo, pelo dark e pelas peças
+                Tatuador versátil, apaixonado por anime, games e cultura pop — e que transita com a mesma segurança pelo realismo, pelo black work e pelas peças
                 delicadas.
               </p>
               <p>Seja um personagem favorito ou uma ideia só sua, cada projeto é desenhado do zero, pensando no seu corpo e na história que você quer contar.</p>

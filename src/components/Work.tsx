@@ -41,7 +41,7 @@ export function Work() {
                 Galeria de <span className="text-red">trabalhos</span>
               </>
             }
-            kicker="Animes, geek, games, dark, realismo, black work, delicadas e homenagens — cada peça criada sob medida."
+            kicker="Animes, geek, games, realismo, black work, delicadas e homenagens — cada peça criada sob medida."
           />
 
           {/* filtro */}
