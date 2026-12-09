@@ -47,30 +47,28 @@ export const CATEGORIES: { id: Category | "todos"; label: string; jp: string }[]
   { id: "delicadas", label: "Delicadas", jp: "繊細" },
 ];
 
-export type Work = {
-  title: string;
-  category: Category;
-  /** Foto do trabalho (coloque o arquivo em src/assets/trabalhos e importe aqui). Sem foto, aparece um quadro "em breve". */
-  src?: string;
-  /** Formato do quadro na grade. */
-  shape?: "tall" | "wide" | "square";
-};
+export type Work = { title: string; category: Category; src: string };
 
 /**
- * Trabalhos da galeria. Por enquanto são quadros de exemplo, até chegarem as fotos do Nyzan.
- * Para cada foto: import foto from "@/assets/trabalhos/arquivo.webp" e use { title, category, src: foto }.
+ * Trabalhos da galeria: lidos automaticamente de src/assets/trabalhos/<categoria>/*.webp
+ * (a pasta define o filtro: anime, games, dark, realismo ou delicadas).
  */
-export const WORKS: Work[] = [
-  { title: "Anime", category: "anime", shape: "tall" },
-  { title: "Games", category: "games", shape: "square" },
-  { title: "Dark", category: "dark", shape: "square" },
-  { title: "Geek", category: "anime", shape: "wide" },
-  { title: "Realismo", category: "realismo", shape: "tall" },
-  { title: "Delicada", category: "delicadas", shape: "square" },
-  { title: "Games", category: "games", shape: "square" },
-  { title: "Dark", category: "dark", shape: "tall" },
-  { title: "Anime", category: "anime", shape: "square" },
-];
+const files = import.meta.glob("./assets/trabalhos/*/*.webp", { eager: true, import: "default" }) as Record<string, string>;
+
+const byCategory = new Map<Category, Work[]>();
+for (const [path, src] of Object.entries(files).sort(([x], [y]) => x.localeCompare(y))) {
+  const category = path.split("/")[3] as Category;
+  const title = CATEGORIES.find((c) => c.id === category)?.label ?? category;
+  byCategory.set(category, [...(byCategory.get(category) ?? []), { title, category, src }]);
+}
+
+/** Em "Todos", os estilos aparecem intercalados (um de cada vez). */
+export const WORKS: Work[] = (() => {
+  const lists = [...byCategory.values()];
+  const out: Work[] = [];
+  for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (l[i]) out.push(l[i]);
+  return out;
+})();
 
 /** Destaque "Disponíveis" do Instagram: artes que o Nyzan quer tatuar para o portfólio, com valor mais baixo. */
 export const FLASH = {

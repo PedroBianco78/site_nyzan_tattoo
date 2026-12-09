@@ -4,7 +4,7 @@ import { CATEGORIES, type Category, FLASH, SITE, whatsapp, WORKS } from "@/data"
 import arteDisponivel from "@/assets/arte-disponivel-1.webp";
 import { cn, InkButton, InstagramIcon, PlaceholderPanel, Reveal, SectionHead } from "./ui";
 
-const INITIAL = 9;
+const INITIAL = 12;
 
 /** Cap. 03 — galeria de trabalhos com filtro e visualização ampliada. */
 export function Work() {
@@ -14,7 +14,6 @@ export function Work() {
 
   const list = useMemo(() => WORKS.filter((w) => filter === "todos" || w.category === filter), [filter]);
   const visible = showAll ? list : list.slice(0, INITIAL);
-  const photos = visible.filter((w) => w.src);
 
   return (
     <section id="trabalhos" className="relative bg-paper py-24 text-ink md:py-32">
@@ -57,32 +56,23 @@ export function Work() {
           </Reveal>
         </div>
 
-        {/* grade estilo página de mangá */}
-        <ul className="mt-12 grid grid-flow-dense auto-rows-[11rem] grid-cols-2 gap-3 md:auto-rows-[14rem] md:grid-cols-3 md:gap-4">
-          {visible.map((w, i) => (
-            <Reveal
-              as="li"
-              key={`${filter}-${i}`}
-              delay={(i % 3) * 80}
-              className={cn(
-                "group relative overflow-hidden border-[3px] border-ink bg-ink",
-                w.shape === "tall" && "row-span-2",
-                w.shape === "wide" && "col-span-2",
-              )}
-            >
-              {w.src ? (
-                <button type="button" onClick={() => setOpen(photos.indexOf(w))} className="block h-full w-full" aria-label={`Ampliar: ${w.title}`}>
-                  <img src={w.src} alt={w.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+        {/* mosaico: cada foto na proporção original */}
+        {visible.length > 0 ? (
+          <ul key={filter} className="mt-12 columns-2 gap-3 md:columns-3 md:gap-4 xl:columns-4">
+            {visible.map((w, i) => (
+              <Reveal as="li" key={w.src} delay={(i % 3) * 80} className="group relative mb-3 break-inside-avoid overflow-hidden border-[3px] border-ink bg-ink md:mb-4">
+                <button type="button" onClick={() => setOpen(i)} className="block w-full" aria-label={`Ampliar: ${w.title}`}>
+                  <img src={w.src} alt={`Tatuagem — ${w.title}`} loading="lazy" className="block w-full transition-transform duration-500 group-hover:scale-[1.04]" />
                 </button>
-              ) : (
-                <PlaceholderPanel label="Foto em breve" jp={CATEGORIES.find((c) => c.id === w.category)?.jp} />
-              )}
-              <span className="pointer-events-none absolute bottom-0 left-0 max-w-[90%] bg-ink px-2.5 py-1 text-[0.65rem] font-bold tracking-[0.14em] text-paper uppercase">
-                {w.title}
-              </span>
-            </Reveal>
-          ))}
-        </ul>
+                <span className="pointer-events-none absolute bottom-0 left-0 bg-ink px-2.5 py-1 text-[0.65rem] font-bold tracking-[0.14em] text-paper uppercase">{w.title}</span>
+              </Reveal>
+            ))}
+          </ul>
+        ) : (
+          <div className="mt-12 grid h-72 place-items-center overflow-hidden border-[3px] border-ink">
+            <PlaceholderPanel tone="light" label="Fotos chegando — enquanto isso, veja no Instagram" jp={CATEGORIES.find((c) => c.id === filter)?.jp} />
+          </div>
+        )}
 
         {/* destaque "Disponíveis" */}
         <Reveal className="relative mt-16 overflow-hidden border-[3px] border-ink bg-ink p-7 text-paper shadow-[8px_8px_0_0_var(--c-red)] md:p-10">
@@ -122,7 +112,7 @@ export function Work() {
         </div>
       </div>
 
-      {open !== null && photos[open] && <Lightbox items={photos} index={open} onChange={setOpen} />}
+      {open !== null && visible[open] && <Lightbox items={visible} index={open} onChange={setOpen} />}
     </section>
   );
 }
