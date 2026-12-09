@@ -5,7 +5,8 @@ import { cn, InkButton, InstagramIcon, PlaceholderPanel, Reveal, SectionHead } f
 
 /** Faixa corrida com os estilos. */
 export function StylesMarquee() {
-  const items = [...STYLES, ...STYLES];
+  // cada metade precisa ser mais larga que a tela (até monitores ultrawide), senão sobra um vão no loop
+  const items = Array.from({ length: 5 }, () => STYLES).flat();
   return (
     <div id="estilos" className="relative z-10 -my-1 -rotate-[1.5deg] border-y-[3px] border-ink bg-red py-3.5 shadow-[0_6px_0_0_var(--c-paper)]">
       <div className="overflow-hidden">
