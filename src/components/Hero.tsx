@@ -1,6 +1,6 @@
 import { ArrowDown, MapPin, MessageSquareText, Sparkles } from "lucide-react";
 import heroTigre from "@/assets/hero-tigre.webp";
-import tracoRosto from "@/assets/traco-rosto.webp";
+import heroAnime from "@/assets/hero-anime.webp";
 import { SITE } from "@/data";
 import { InkButton, InstagramIcon } from "./ui";
 
@@ -92,13 +92,13 @@ function HeroPanels() {
       </figure>
 
       {/* quadro pequeno */}
-      <figure className="absolute bottom-[2%] left-0 w-[40%] -rotate-3 [filter:drop-shadow(6px_6px_0_var(--c-paper))]">
+      <figure className="absolute bottom-[-4%] left-[1%] w-[50%] -rotate-3 lg:left-[-6%] [filter:drop-shadow(6px_6px_0_var(--c-paper))]">
         <div className="panel-alt overflow-hidden border-[3px] border-ink bg-paper">
-          <img src={tracoRosto} alt="Desenho autoral de anime do Nyzan, em preto e vermelho" className="block aspect-[540/470] w-full object-cover" />
+          <img src={heroAnime} alt="Tatuagem de anime feita pelo Nyzan, com olhos vermelhos" className="block aspect-[680/740] w-full object-cover" />
         </div>
         <figcaption className="absolute top-2 left-2 flex items-baseline gap-1.5 bg-ink px-2 py-1 text-paper">
-          <span className="font-jp text-lg leading-none font-black text-red">線</span>
-          <span className="text-[0.55rem] font-bold tracking-[0.25em] uppercase">o traço</span>
+          <span className="text-[0.6rem] font-bold tracking-[0.25em] uppercase">Anime</span>
+          <span className="font-jp text-xs leading-none font-black text-red">アニメ</span>
         </figcaption>
       </figure>
 
