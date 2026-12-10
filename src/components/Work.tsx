@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight, Tag, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { CATEGORIES, type Category, type Disponivel, FLASH, loadDisponiveis, SITE, whatsapp, WORKS } from "@/data";
+import { CATEGORIES, type Category, DISPONIVEIS, FLASH, SITE, whatsapp, WORKS } from "@/data";
 import { cn, InkButton, InstagramIcon, PlaceholderPanel, Reveal, SectionHead } from "./ui";
 
 const INITIAL = 12;
@@ -24,14 +24,7 @@ export function Work() {
   const [shown, setShown] = useState(INITIAL);
   const [open, setOpen] = useState<number | null>(null);
   const [openDisp, setOpenDisp] = useState<number | null>(null);
-  const [disponiveis, setDisponiveis] = useState<Disponivel[]>([]);
-  useEffect(() => {
-    let alive = true;
-    loadDisponiveis().then((d) => alive && setDisponiveis(d));
-    return () => {
-      alive = false;
-    };
-  }, []);
+  const disponiveis = DISPONIVEIS;
 
   const list = useMemo(() => WORKS.filter((w) => (filter === "todos" ? !w.repeat : w.category === filter)), [filter]);
   const visible = list.slice(0, shown);

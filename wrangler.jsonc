@@ -1,17 +1,10 @@
 {
-  // Cloudflare Worker: arquivos estáticos (pasta dist) + API das "Artes disponíveis" (worker/index.ts).
+  // Cloudflare Worker só com arquivos estáticos (pasta dist).
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "site-nyzan-tattoo",
-  "main": "worker/index.ts",
   "compatibility_date": "2025-09-01",
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/img/*"]
-  },
-  // Artes disponíveis (painel /painel): namespace KV "nyzan-disponiveis".
-  // Sem o KV ligado, o site mostra as artes de public/disponiveis-base e o /painel avisa que falta configurar.
-  // A senha do /painel fica no secret PAINEL_SENHA (Configurações do Worker → Variáveis e segredos).
-  // "kv_namespaces": [{ "binding": "ARTES", "id": "COLE_AQUI_O_ID" }]
+    "not_found_handling": "single-page-application"
+  }
 }
