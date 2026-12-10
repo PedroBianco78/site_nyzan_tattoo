@@ -85,7 +85,7 @@ export function Work() {
               <ul key={c} className="flex min-w-0 flex-1 flex-col gap-3 md:gap-4">
                 {visible.map((w, i) =>
                   i % cols !== c ? null : (
-                    <li key={w.src} style={{ animationDelay: `${(i % STEP) * 40}ms` }} className="fade-up group relative overflow-hidden border-[3px] border-ink bg-ink">
+                    <li key={`${i}-${w.src}`} style={{ animationDelay: `${(i % STEP) * 40}ms` }} className="fade-up group relative overflow-hidden border-[3px] border-ink bg-ink">
                       <button type="button" onClick={() => setOpen(i)} className="block w-full" aria-label={`Ampliar: ${w.title}`}>
                         <img src={w.src} alt={`Tatuagem — ${w.title}`} loading="lazy" className="block w-full transition-transform duration-500 group-hover:scale-[1.04]" />
                       </button>
@@ -136,7 +136,7 @@ export function Work() {
             {disponiveis.length > 0 && (
               <ul className="mt-9 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
                 {disponiveis.map((d, i) => (
-                  <li key={d.src}>
+                  <li key={`${i}-${d.src}`}>
                     <button
                       type="button"
                       onClick={() => setOpenDisp(i)}

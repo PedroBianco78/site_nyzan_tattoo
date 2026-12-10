@@ -2,50 +2,44 @@
  * Worker do site: serve os arquivos estáticos (dist) e a API das "Artes disponíveis".
  *
  *   GET    /api/disponiveis         lista pública das artes (mais novas primeiro)
- *   GET    /img/d/<nome>            imagem de uma arte (vinda do R2)
+ *   GET    /img/d/<nome>            imagem de uma arte (vinda do KV)
  *   GET    /api/painel/check        confere a senha do painel
  *   POST   /api/disponiveis         sobe uma arte (corpo = imagem webp/jpeg/png)  [senha]
  *   DELETE /api/disponiveis/<nome>  apaga uma arte                                [senha]
  *
+ * Armazenamento: Workers KV (plano grátis, sem cartão).
+ *   "index"       → JSON com os nomes, na ordem do site
+ *   "img:<nome>"  → bytes da imagem (metadata.type = content-type)
  * A senha fica só no secret PAINEL_SENHA da Cloudflare (nunca no código).
- * Na primeira vez que o bucket estiver vazio, ele é preenchido com as artes de public/disponiveis-base/.
+ * Na primeira vez (sem "index"), o KV é preenchido com as artes de public/disponiveis-base/.
  */
 
-interface R2Object {
-  key: string;
-  uploaded: Date;
-  httpMetadata?: { contentType?: string };
-}
-interface R2ObjectBody extends R2Object {
-  body: ReadableStream;
-}
-interface R2Bucket {
-  get(key: string): Promise<R2ObjectBody | null>;
-  head(key: string): Promise<R2Object | null>;
-  put(key: string, value: ArrayBuffer | ReadableStream, opts?: { httpMetadata?: { contentType?: string } }): Promise<R2Object>;
+interface KV {
+  get(key: string, type: "json"): Promise<unknown>;
+  getWithMetadata<M>(key: string, type: "arrayBuffer"): Promise<{ value: ArrayBuffer | null; metadata: M | null }>;
+  put(key: string, value: string | ArrayBuffer, opts?: { metadata?: unknown }): Promise<void>;
   delete(key: string): Promise<void>;
-  list(opts?: { prefix?: string; limit?: number; cursor?: string }): Promise<{ objects: R2Object[]; truncated: boolean; cursor?: string }>;
 }
 interface Env {
   ASSETS: { fetch(req: Request | string): Promise<Response> };
-  FOTOS?: R2Bucket;
+  ARTES?: KV;
   PAINEL_SENHA?: string;
 }
+interface Ctx {
+  waitUntil(p: Promise<unknown>): void;
+}
 
-const PREFIX = "disponiveis/";
-const INIT_MARK = "_init";
-const MAX_BYTES = 8 * 1024 * 1024;
+const INDEX = "index";
+const MAX_BYTES = 5 * 1024 * 1024;
 const MAX_ITEMS = 60;
 const NAME_RE = /^[0-9]{13}-[a-z0-9]{6}\.(webp|jpg|png)$/;
 
 const json = (data: unknown, status = 200, extra: Record<string, string> = {}) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extra } });
 
-/** Nome que ordena as mais novas primeiro (ordem alfabética do R2). */
 function newName(ext: string, now = Date.now()) {
-  const rev = String(9_999_999_999_999 - now).padStart(13, "0");
   const rand = Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("");
-  return `${rev}-${rand}.${ext}`;
+  return `${now}-${rand}.${ext}`;
 }
 
 /** Identifica o formato pelos primeiros bytes (não confia no que o navegador diz). */
@@ -70,29 +64,20 @@ async function authorized(req: Request, env: Env) {
   const senha = env.PAINEL_SENHA;
   if (!senha || senha.length < 8) return false;
   const h = req.headers.get("authorization") ?? "";
-  const given = h.startsWith("Bearer ") ? h.slice(7) : "";
-  const ok = await sameSecret(given, senha);
+  const ok = await sameSecret(h.startsWith("Bearer ") ? h.slice(7) : "", senha);
   if (!ok) await new Promise((r) => setTimeout(r, 800)); // freia tentativas de adivinhar a senha
   return ok;
 }
 
-async function listAll(bucket: R2Bucket) {
-  const out: R2Object[] = [];
-  let cursor: string | undefined;
-  do {
-    const page = await bucket.list({ prefix: PREFIX, cursor, limit: 1000 });
-    out.push(...page.objects);
-    cursor = page.truncated ? page.cursor : undefined;
-  } while (cursor);
-  return out.filter((o) => NAME_RE.test(o.key.slice(PREFIX.length))).sort((a, b) => (a.key < b.key ? -1 : 1));
-}
+const toItems = (names: string[]) => names.map((name) => ({ name, src: `/img/d/${name}` }));
 
-/** Primeira execução: copia as artes iniciais (public/disponiveis-base) para o R2. */
-async function seedOnce(env: Env, origin: string) {
-  const bucket = env.FOTOS!;
-  if (await bucket.head(PREFIX + INIT_MARK)) return;
-  // marca antes de copiar, para duas visitas simultâneas não duplicarem as artes
-  await bucket.put(PREFIX + INIT_MARK, new TextEncoder().encode(new Date().toISOString()).buffer as ArrayBuffer);
+/** Lê a lista; na primeira vez copia as artes iniciais (public/disponiveis-base) para o KV. */
+async function getIndex(env: Env, origin: string): Promise<string[]> {
+  const kv = env.ARTES!;
+  const idx = await kv.get(INDEX, "json");
+  if (Array.isArray(idx)) return idx.filter((n): n is string => typeof n === "string" && NAME_RE.test(n));
+
+  const names: string[] = [];
   const manifest = await env.ASSETS.fetch(new Request(`${origin}/disponiveis-base/manifest.json`));
   if (manifest.ok) {
     const files = (await manifest.json()) as string[];
@@ -103,14 +88,18 @@ async function seedOnce(env: Env, origin: string) {
       const buf = await r.arrayBuffer();
       const kind = sniff(buf);
       if (!kind) continue;
-      await bucket.put(PREFIX + newName(kind.ext, base - i * 1000), buf, { httpMetadata: { contentType: kind.type } });
+      const name = newName(kind.ext, base + i);
+      await kv.put(`img:${name}`, buf, { metadata: { type: kind.type } });
+      names.push(name);
     }
   }
+  await kv.put(INDEX, JSON.stringify(names));
+  return names;
 }
 
 async function api(req: Request, env: Env, url: URL): Promise<Response> {
-  const bucket = env.FOTOS;
-  if (!bucket) return json({ error: "armazenamento não configurado" }, 503);
+  const kv = env.ARTES;
+  if (!kv) return json({ error: "O armazenamento ainda não foi configurado na Cloudflare." }, 503);
 
   if (url.pathname === "/api/painel/check" && req.method === "GET") {
     return (await authorized(req, env)) ? json({ ok: true }) : json({ error: "senha incorreta" }, 401);
@@ -118,26 +107,22 @@ async function api(req: Request, env: Env, url: URL): Promise<Response> {
 
   if (url.pathname === "/api/disponiveis") {
     if (req.method === "GET") {
-      await seedOnce(env, url.origin);
-      const items = (await listAll(bucket)).map((o) => {
-        const name = o.key.slice(PREFIX.length);
-        return { name, src: `/img/d/${name}` };
-      });
-      return json(items, 200, { "cache-control": "public, max-age=30" });
+      return json(toItems(await getIndex(env, url.origin)), 200, { "cache-control": "public, max-age=30" });
     }
     if (req.method === "POST") {
       if (!(await authorized(req, env))) return json({ error: "senha incorreta" }, 401);
-      const len = Number(req.headers.get("content-length") ?? "0");
-      if (len > MAX_BYTES) return json({ error: "imagem muito grande (máx. 8 MB)" }, 413);
+      if (Number(req.headers.get("content-length") ?? "0") > MAX_BYTES) return json({ error: "imagem muito grande (máx. 5 MB)" }, 413);
       const buf = await req.arrayBuffer();
       if (buf.byteLength === 0 || buf.byteLength > MAX_BYTES) return json({ error: "imagem vazia ou muito grande" }, 413);
       const kind = sniff(buf);
       if (!kind) return json({ error: "formato não aceito (use foto JPG, PNG ou WEBP)" }, 415);
-      await seedOnce(env, url.origin);
-      if ((await listAll(bucket)).length >= MAX_ITEMS) return json({ error: `limite de ${MAX_ITEMS} artes — apague alguma antes` }, 409);
+      const names = await getIndex(env, url.origin);
+      if (names.length >= MAX_ITEMS) return json({ error: `limite de ${MAX_ITEMS} artes — apague alguma antes` }, 409);
       const name = newName(kind.ext);
-      await bucket.put(PREFIX + name, buf, { httpMetadata: { contentType: kind.type } });
-      return json({ name, src: `/img/d/${name}` }, 201);
+      await kv.put(`img:${name}`, buf, { metadata: { type: kind.type } });
+      const next = [name, ...names];
+      await kv.put(INDEX, JSON.stringify(next));
+      return json(toItems(next), 201);
     }
     return json({ error: "método não permitido" }, 405);
   }
@@ -147,32 +132,39 @@ async function api(req: Request, env: Env, url: URL): Promise<Response> {
     if (!(await authorized(req, env))) return json({ error: "senha incorreta" }, 401);
     const name = decodeURIComponent(del[1]);
     if (!NAME_RE.test(name)) return json({ error: "nome inválido" }, 400);
-    await bucket.delete(PREFIX + name);
-    return json({ ok: true });
+    const next = (await getIndex(env, url.origin)).filter((n) => n !== name);
+    await kv.put(INDEX, JSON.stringify(next));
+    await kv.delete(`img:${name}`);
+    return json(toItems(next));
   }
 
   return json({ error: "não encontrado" }, 404);
 }
 
-async function image(env: Env, name: string): Promise<Response> {
-  if (!env.FOTOS || !NAME_RE.test(name)) return new Response("Not found", { status: 404 });
-  const obj = await env.FOTOS.get(PREFIX + name);
-  if (!obj) return new Response("Not found", { status: 404 });
-  return new Response(obj.body, {
+async function image(req: Request, env: Env, ctx: Ctx, name: string): Promise<Response> {
+  if (!env.ARTES || !NAME_RE.test(name)) return new Response("Not found", { status: 404 });
+  const cache = (caches as unknown as { default: Cache }).default;
+  const hit = await cache.match(req);
+  if (hit) return hit;
+  const { value, metadata } = await env.ARTES.getWithMetadata<{ type?: string }>(`img:${name}`, "arrayBuffer");
+  if (!value) return new Response("Not found", { status: 404 });
+  const res = new Response(value, {
     headers: {
-      "content-type": obj.httpMetadata?.contentType ?? "application/octet-stream",
+      "content-type": metadata?.type ?? "application/octet-stream",
       "cache-control": "public, max-age=31536000, immutable",
       "x-content-type-options": "nosniff",
     },
   });
+  ctx.waitUntil(cache.put(req, res.clone())); // guarda na borda: menos leituras do KV
+  return res;
 }
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
     const url = new URL(req.url);
     try {
       if (url.pathname.startsWith("/api/")) return await api(req, env, url);
-      if (url.pathname.startsWith("/img/d/")) return await image(env, decodeURIComponent(url.pathname.slice(7)));
+      if (url.pathname.startsWith("/img/d/") && req.method === "GET") return await image(req, env, ctx, decodeURIComponent(url.pathname.slice(7)));
     } catch (e) {
       console.error(e);
       return json({ error: "erro interno" }, 500);

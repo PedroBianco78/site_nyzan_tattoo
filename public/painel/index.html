@@ -38,7 +38,7 @@
   <body>
     <main>
       <h1>Artes <span>disponíveis</span></h1>
-      <p class="sub">Painel do Nyzan — o que você subir aqui aparece no site na hora. <a href="/#trabalhos">Ver o site</a></p>
+      <p class="sub">Painel do Nyzan — o que você subir aqui aparece no site em até 1 minuto. <a href="/#trabalhos">Ver o site</a></p>
 
       <section id="login" class="card">
         <form id="loginForm">
@@ -78,12 +78,16 @@
       async function check() {
         const r = await fetch("/api/painel/check", { headers: auth() });
         if (r.status === 503) throw new Error("O armazenamento ainda não foi configurado na Cloudflare.");
+        if (!r.ok && r.status !== 401) throw new Error("Não foi possível conectar. Tente de novo.");
         return r.ok;
       }
 
       async function load() {
         const r = await fetch("/api/disponiveis", { cache: "no-store" });
-        const items = r.ok ? await r.json() : [];
+        render(r.ok ? await r.json() : []);
+      }
+
+      function render(items) {
         const grid = $("grid");
         grid.innerHTML = "";
         for (const it of items) {
@@ -105,7 +109,7 @@
         btn.disabled = true;
         const r = await fetch("/api/disponiveis/" + encodeURIComponent(name), { method: "DELETE", headers: auth() });
         if (!r.ok) { btn.disabled = false; alert((await r.json().catch(() => ({}))).error || "Não deu para apagar."); return; }
-        await load();
+        render(await r.json());
       }
 
       /** Reduz a imagem (máx. 1100x1600) e converte para webp (ou jpeg se o aparelho não suportar). */
@@ -132,13 +136,13 @@
             try { blob = await shrink(files[i]); } catch { setMsg(msg, `“${files[i].name}” não é uma imagem que o navegador consegue abrir.`, "err"); continue; }
             const r = await fetch("/api/disponiveis", { method: "POST", headers: { ...auth(), "Content-Type": blob.type }, body: blob });
             if (!r.ok) { setMsg(msg, (await r.json().catch(() => ({}))).error || "Falha ao enviar.", "err"); if (r.status === 401) logout(); break; }
+            render(await r.json());
             ok++;
           }
           if (ok) setMsg(msg, ok === 1 ? "1 arte publicada no site!" : `${ok} artes publicadas no site!`, "ok");
         } finally {
           pick.disabled = false;
           $("file").value = "";
-          await load();
         }
       }
 

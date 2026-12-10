@@ -10,7 +10,8 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*", "/img/*"]
   },
-  // Fotos das artes disponíveis (criar o bucket "nyzan-disponiveis" no painel da Cloudflare → R2).
+  // Artes disponíveis (painel /painel): namespace KV "nyzan-disponiveis".
+  // Sem o KV ligado, o site mostra as artes de public/disponiveis-base e o /painel avisa que falta configurar.
   // A senha do /painel fica no secret PAINEL_SENHA (Configurações do Worker → Variáveis e segredos).
-  "r2_buckets": [{ "binding": "FOTOS", "bucket_name": "nyzan-disponiveis" }]
+  // "kv_namespaces": [{ "binding": "ARTES", "id": "COLE_AQUI_O_ID" }]
 }
