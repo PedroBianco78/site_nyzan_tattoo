@@ -19,7 +19,12 @@ export function Quote() {
                   Bora <span className="text-red">tatuar?</span>
                 </>
               }
-              kicker="Conta a sua ideia que o Nyzan responde com valor, tamanho ideal e as datas disponíveis. Orçamento sem compromisso."
+              kicker={
+                <>
+                  Descreva o que você gostaria de fazer, informe o tamanho aproximado, a região do corpo e, se possível, envie algumas referências visuais.
+                  <span className="mt-3 block">Com essas informações, consigo entender melhor sua proposta e preparar um orçamento personalizado, sem compromisso.</span>
+                </>
+              }
             />
 
             <ol className="mt-10 space-y-5">

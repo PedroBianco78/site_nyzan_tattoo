@@ -121,10 +121,10 @@ export const PILLARS = [
 ];
 
 export const STEPS = [
-  { title: "Manda a ideia", text: "Personagem, cena, referência e onde quer tatuar — pelo botão ou na DM." },
-  { title: "Orçamento", text: "Nyzan responde com valor, tamanho ideal e quantas sessões a peça precisa." },
-  { title: "Desenho", text: "A arte é criada para você e ajustada antes do grande dia." },
-  { title: "Sessão", text: "É só chegar no estúdio, no Bairro do Limão, e sair com a sua tattoo." },
+  { title: "Mande sua ideia", text: "Compartilhe o máximo de informações possível pelo formulário ou por DM." },
+  { title: "Orçamento", text: "Com essas informações, consigo te passar o valor do seu projeto e as próximas datas que tenho disponíveis." },
+  { title: "Desenho", text: "Com o orçamento aprovado, você paga o sinal e sua arte é desenvolvida e ajustada antes do grande dia." },
+  { title: "Sessão", text: "É só chegar ao estúdio no dia e horário marcado e sair com sua tattoo nova!" },
 ];
 
 export const BODY_PARTS = ["Braço", "Antebraço", "Mão", "Perna", "Panturrilha", "Costas", "Peito", "Costela", "Pescoço", "Outro"];
