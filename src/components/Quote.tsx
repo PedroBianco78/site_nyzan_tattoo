@@ -1,7 +1,7 @@
 import { Send } from "lucide-react";
 import { type FormEvent, useState } from "react";
-import { BODY_PARTS, COLORS, QUOTE_STYLES, SITE, SIZES, STEPS, whatsapp } from "@/data";
-import { cn, InkButton, InstagramIcon, Reveal, SectionHead, WhatsIcon } from "./ui";
+import { BODY_PARTS, COLORS, QUOTE_STYLES, SIZES, STEPS, whatsapp } from "@/data";
+import { cn, InkButton, Reveal, SectionHead, WhatsIcon } from "./ui";
 
 /** Cap. 04 — como funciona + formulário que monta a mensagem de orçamento no WhatsApp. */
 export function Quote() {
@@ -157,18 +157,10 @@ function QuoteForm() {
         </div>
       </div>
 
-      <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-        <InkButton type="submit" className="sm:flex-1">
+      <div className="mt-9">
+        <InkButton type="submit" className="w-full">
           <WhatsIcon /> Enviar no WhatsApp <Send className="hidden sm:block" />
         </InkButton>
-        <a
-          href={SITE.instagramDm}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center justify-center gap-2 border-2 border-ink px-5 py-3 text-sm font-bold tracking-[0.12em] uppercase transition-colors hover:bg-ink hover:text-paper"
-        >
-          <InstagramIcon className="size-5" /> Prefiro a DM
-        </a>
       </div>
     </form>
   );
