@@ -8,7 +8,7 @@ import estudioSessao from "@/assets/estudio-sessao.webp";
 export const SITE = {
   name: "Nyzan",
   brand: "Nyzan Tattoo",
-  tagline: "Anime, geek, realismo, black work, delicadas e homenagens",
+  tagline: "Anime & geek, realismo, black work, black & red, fine line e homenagens",
   city: "São Paulo — SP",
   neighborhood: "Bairro do Limão",
   whatsappNumber: "5511965972886",
@@ -33,29 +33,28 @@ export const NAV = [
   { id: "contato", label: "Contato" },
 ];
 
-export const STYLES = ["Animes", "Geek", "Games", "Pokémon", "Realismo", "Black Work", "Black & Red", "Delicadas", "Homenagens", "Flashs"];
+export const STYLES = ["Anime & Geek", "Realismo", "Black Work", "Black & Red", "Fine Line", "Homenagens", "Reformas & Coberturas", "Flash Tattoos"];
 
-export type Category = "anime" | "games" | "pokemon" | "realismo" | "blackwork" | "blackred" | "delicadas" | "homenagens" | "flash";
+export type Category = "anime" | "realismo" | "blackwork" | "blackred" | "fineline" | "homenagens" | "coberturas" | "flash";
 
-/** Os mesmos estilos que o Nyzan destaca nos stories do Instagram. */
+/** Categorias definidas pelo Nyzan (dez/2026). */
 export const CATEGORIES: { id: Category | "todos"; label: string; jp: string }[] = [
   { id: "todos", label: "Todos", jp: "全部" },
-  { id: "anime", label: "Animes & Geek", jp: "アニメ" },
-  { id: "games", label: "Games", jp: "ゲーム" },
-  { id: "pokemon", label: "Pokémon", jp: "ポケモン" },
+  { id: "anime", label: "Anime & Geek", jp: "アニメ" },
   { id: "realismo", label: "Realismo", jp: "写実" },
   { id: "blackwork", label: "Black Work", jp: "黒" },
   { id: "blackred", label: "Black & Red", jp: "赤黒" },
-  { id: "delicadas", label: "Delicadas", jp: "繊細" },
+  { id: "fineline", label: "Fine Line", jp: "細線" },
   { id: "homenagens", label: "Homenagens", jp: "想い" },
-  { id: "flash", label: "Flashs", jp: "フラッシュ" },
+  { id: "coberturas", label: "Reformas & Coberturas", jp: "修正" },
+  { id: "flash", label: "Flash Tattoos", jp: "フラッシュ" },
 ];
 
 export type Work = { title: string; category: Category; src: string; /** mesma foto já aparece em outro estilo (não repete em "Todos") */ repeat?: boolean };
 
 /**
  * Trabalhos da galeria: lidos automaticamente de src/assets/trabalhos/<categoria>/*.webp
- * (a pasta define o filtro: anime, games, pokemon, realismo, blackwork, blackred, delicadas, homenagens ou flash).
+ * (a pasta define o filtro: anime, realismo, blackwork, blackred, fineline, homenagens, coberturas ou flash).
  */
 import repetidas from "./assets/trabalhos/repetidas.json";
 const repeated = new Set<string>(repetidas);
@@ -72,7 +71,7 @@ for (const [path, src] of Object.entries(files).sort(([x], [y]) => x.localeCompa
 
 /** Em "Todos", os estilos aparecem intercalados (um de cada vez). */
 export const WORKS: Work[] = (() => {
-  const order: Category[] = ["anime", "realismo", "blackred", "blackwork", "pokemon", "games", "homenagens", "delicadas", "flash"];
+  const order: Category[] = ["anime", "realismo", "blackred", "blackwork", "fineline", "homenagens", "coberturas", "flash"];
   const lists = order.map((c) => byCategory.get(c) ?? []).filter((l) => l.length);
   const out: Work[] = [];
   for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (l[i]) out.push(l[i]);
@@ -122,4 +121,4 @@ export const STEPS = [
 export const BODY_PARTS = ["Braço", "Antebraço", "Mão", "Perna", "Panturrilha", "Costas", "Peito", "Costela", "Pescoço", "Outro"];
 export const SIZES = ["Pequena (até 10 cm)", "Média (10–20 cm)", "Grande (20 cm+)", "Fechamento", "Não sei ainda"];
 export const COLORS = ["Colorida", "Preto e cinza", "Tanto faz"];
-export const QUOTE_STYLES = ["Anime / Geek", "Games", "Pokémon", "Realismo", "Black Work", "Black & Red", "Delicada", "Homenagem", "Arte disponível (valor especial)", "Outro"];
+export const QUOTE_STYLES = ["Anime / Geek", "Realismo", "Black Work", "Black & Red", "Fine Line", "Homenagem", "Reforma / Cobertura", "Arte disponível (valor especial)", "Outro"];

@@ -37,7 +37,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-7 max-w-lg text-lg leading-relaxed text-paper/75">
-            Do anime ao realismo, do black work ao delicado: cada tattoo criada sob medida, com traço firme e muito cuidado. Geek de coração — mas sem limite de estilo.
+            Do anime ao realismo, do black work ao fine line: cada tattoo criada sob medida, com traço firme e muito cuidado. Geek de coração — mas sem limite de estilo.
           </p>
 
           <ul className="mt-7 space-y-2.5 text-sm font-medium text-paper/85">
