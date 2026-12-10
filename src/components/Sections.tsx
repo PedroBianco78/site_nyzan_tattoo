@@ -36,14 +36,13 @@ export function Studio() {
             jp="スタジオ"
             title={
               <>
-                O estúdio <span className="text-red">Nyzan</span>
+                O <span className="text-red">estúdio</span>
               </>
             }
           />
           <Reveal delay={100}>
             <p className="text-lg leading-relaxed text-ink/75">
-              Um espaço confortável e reservado, com a cara do Nyzan — e todo o cuidado de biossegurança. É aqui, no{" "}
-              <strong className="text-ink">{SITE.neighborhood}</strong>, que as suas ideias saem do papel e vão para a pele.
+              Um espaço pensado para oferecer uma experiência única em cada sessão. No <strong className="text-ink">Darumma Tattoo Studio</strong>, suas ideias ganham forma em um ambiente preparado para receber você com todo o cuidado, segurança e atenção aos detalhes.
             </p>
             <a href={SITE.mapsHref} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 border-b-2 border-red pb-0.5 text-sm font-bold tracking-[0.16em] uppercase hover:text-red">
               <MapPin className="size-4" /> {SITE.neighborhood} — São Paulo

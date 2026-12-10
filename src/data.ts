@@ -88,7 +88,7 @@ export const FLASH = {
 /** Fotos do estúdio (vazio = quadros "em breve"). */
 export const STUDIO_PHOTOS: { src?: string; label: string; jp: string }[] = [
   { src: estudioSala, label: "O estúdio", jp: "スタジオ" },
-  { src: estudioSessao, label: "Em sessão", jp: "仕事中" },
+  { src: estudioSessao, label: "O espaço", jp: "空間" },
 ];
 
 export const PILLARS = [
