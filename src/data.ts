@@ -9,7 +9,7 @@ export const SITE = {
   name: "Nyzan",
   brand: "Nyzan Tattoo",
   tagline: "Anime & geek, realismo, black work, black & red, fine line e homenagens",
-  city: "São Paulo — SP",
+  city: "São Paulo, SP",
   neighborhood: "Bairro do Limão",
   whatsappNumber: "5511965972886",
   phone: "(11) 96597-2886",
@@ -104,7 +104,7 @@ export const PILLARS = [
     n: "01",
     jp: "線",
     title: "Fiel ao traço",
-    text: "Seja um personagem de anime ou um tigre em realismo, cada peça respeita a referência — expressão, proporção e aquele detalhe que faz diferença."
+    text: "Seja um personagem de anime ou um tigre em realismo, cada peça respeita a referência, a expressão, a proporção e aquele detalhe que faz diferença."
   },
   {
     n: "02",

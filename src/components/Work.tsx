@@ -80,7 +80,7 @@ export function Work() {
                   i % cols !== c ? null : (
                     <li key={`${i}-${w.src}`} style={{ animationDelay: `${(i % STEP) * 40}ms` }} className="fade-up group relative overflow-hidden border-[3px] border-ink bg-ink">
                       <button type="button" onClick={() => setOpen(i)} className="block w-full" aria-label={`Ampliar: ${w.title}`}>
-                        <img src={w.src} alt={`Tatuagem — ${w.title}`} loading="lazy" className="block w-full transition-transform duration-500 group-hover:scale-[1.04]" />
+                        <img src={w.src} alt={`Tatuagem, ${w.title}`} loading="lazy" className="block w-full transition-transform duration-500 group-hover:scale-[1.04]" />
                       </button>
                       <span className="pointer-events-none absolute bottom-0 left-0 bg-ink px-2.5 py-1 text-[0.65rem] font-bold tracking-[0.14em] text-paper uppercase">{w.title}</span>
                     </li>
@@ -91,7 +91,7 @@ export function Work() {
           </div>
         ) : (
           <div className="mt-12 grid h-72 place-items-center overflow-hidden border-[3px] border-ink">
-            <PlaceholderPanel tone="light" label="Fotos chegando — enquanto isso, veja no Instagram" jp={CATEGORIES.find((c) => c.id === filter)?.jp} />
+            <PlaceholderPanel tone="light" label="Fotos chegando. Enquanto isso, veja no Instagram" jp={CATEGORIES.find((c) => c.id === filter)?.jp} />
           </div>
         )}
 

@@ -45,7 +45,7 @@ export function Studio() {
               Um espaço pensado para oferecer uma experiência única em cada sessão. No <strong className="text-ink">Darumma Tattoo Studio</strong>, suas ideias ganham forma em um ambiente preparado para receber você com todo o cuidado, segurança e atenção aos detalhes.
             </p>
             <a href={SITE.mapsHref} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 border-b-2 border-red pb-0.5 text-sm font-bold tracking-[0.16em] uppercase hover:text-red">
-              <MapPin className="size-4" /> {SITE.neighborhood} — São Paulo
+              <MapPin className="size-4" /> {SITE.neighborhood}, São Paulo
             </a>
           </Reveal>
         </div>

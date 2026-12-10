@@ -28,7 +28,7 @@ export function Hero() {
           )}
 
           <h1 className="mt-6">
-            <span className="sr-only">{SITE.brand} — </span>
+            <span className="sr-only">{SITE.brand}, </span>
             <span className="glitch block font-display text-[clamp(5.5rem,22vw,13rem)] leading-[0.82] tracking-tight text-paper uppercase">Nyzan</span>
             <span className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
               <span className="font-display text-3xl tracking-wide text-red uppercase md:text-5xl">Tattoo artist</span>
@@ -37,7 +37,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-7 max-w-lg text-lg leading-relaxed text-paper/75">
-            Do anime ao realismo, do black work ao fine line: cada tattoo criada sob medida, com traço firme e muito cuidado. Geek de coração — mas sem limite de estilo.
+            Do anime ao realismo, do black work ao fine line: cada tattoo criada sob medida, com traço firme e muito cuidado. Geek de coração, mas sem limite de estilo.
           </p>
 
           <ul className="mt-7 space-y-2.5 text-sm font-medium text-paper/85">
@@ -45,7 +45,7 @@ export function Hero() {
               <Sparkles className="size-4 shrink-0 text-yellow" /> Agenda aberta
             </li>
             <li className="flex items-center gap-3">
-              <MapPin className="size-4 shrink-0 text-cyan" /> Estúdio no {SITE.neighborhood} — SP
+              <MapPin className="size-4 shrink-0 text-cyan" /> Estúdio no {SITE.neighborhood}, SP
             </li>
             <li className="flex items-center gap-3">
               <MessageSquareText className="size-4 shrink-0 text-red" /> Orçamentos pela DM ou no botão abaixo
@@ -84,7 +84,7 @@ function HeroPanels() {
       {/* foto principal: trabalho do Nyzan */}
       <figure className="absolute top-[7%] right-[4%] w-[74%] rotate-2 [filter:drop-shadow(10px_10px_0_var(--c-red))]">
         <div className="border-[3px] border-paper bg-ink">
-          <img src={heroTigre} alt="Tatuagem de tigre em realismo com flor vermelha, feita pelo Nyzan" className="block aspect-[4/5] w-full object-cover" fetchPriority="high" />
+          <img src={heroTigre} alt="Tatuagem de tigre em realismo com flor vermelha" className="block aspect-[4/5] w-full object-cover" fetchPriority="high" />
         </div>
         <figcaption className="absolute -bottom-4 right-4 border-2 border-ink bg-paper px-3 py-1 text-[0.65rem] font-bold tracking-[0.18em] text-ink uppercase shadow-[3px_3px_0_0_var(--c-ink)]">
           Realismo <span className="font-jp text-red">写実</span>
@@ -94,7 +94,7 @@ function HeroPanels() {
       {/* quadro pequeno */}
       <figure className="absolute bottom-[-4%] left-[1%] w-[50%] -rotate-3 lg:left-[-6%] [filter:drop-shadow(6px_6px_0_var(--c-paper))]">
         <div className="panel-alt overflow-hidden border-[3px] border-ink bg-paper">
-          <img src={heroAnime} alt="Tatuagem de anime (Itachi, de Naruto) feita pelo Nyzan" className="block aspect-[900/980] w-full object-cover" />
+          <img src={heroAnime} alt="Tatuagem de anime (Itachi, de Naruto)" className="block aspect-[900/980] w-full object-cover" />
         </div>
         <figcaption className="absolute top-2 left-2 flex items-baseline gap-1.5 bg-ink px-2 py-1 text-paper">
           <span className="text-[0.6rem] font-bold tracking-[0.25em] uppercase">Anime</span>

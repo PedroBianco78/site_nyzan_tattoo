@@ -10,7 +10,7 @@ export function Contact() {
     {
       icon: <WhatsIcon className="size-7" />,
       title: "Tire suas dúvidas",
-      text: "Cuidados, valores, disponibilidade — chama no WhatsApp.",
+      text: "Cuidados, valores e disponibilidade, é só me chamar no WhatsApp.",
       cta: "Iniciar conversa",
       href: whatsapp("Oi, Nyzan! Vim pelo site e tenho uma dúvida."),
       color: "bg-cyan",
@@ -56,7 +56,7 @@ export function Contact() {
 
           <Reveal delay={150} className="flex flex-col border-[3px] border-ink bg-ink shadow-[6px_6px_0_0_var(--c-red)]">
             <iframe
-              title={`Mapa — ${SITE.brand}`}
+              title={`Mapa, ${SITE.brand}`}
               src={SITE.mapsEmbed}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -68,7 +68,7 @@ export function Contact() {
                 <span>
                   <strong className="block font-display text-xl tracking-wide uppercase">{SITE.brand} Studio</strong>
                   <span className="text-sm text-paper/70">
-                    {SITE.neighborhood} — São Paulo, SP
+                    {SITE.neighborhood}, São Paulo, SP
                   </span>
                 </span>
               </p>
@@ -92,7 +92,7 @@ export function Footer() {
       <div className="relative mx-auto grid max-w-site gap-10 px-5 md:grid-cols-3 md:px-8">
         <div>
           <Logo />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/60">Anime & geek, realismo, black work, black & red, fine line, homenagens, reformas e coberturas. Estúdio no {SITE.neighborhood} — SP.</p>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/60">Anime & geek, realismo, black work, black & red, fine line, homenagens, reformas e coberturas. Estúdio no {SITE.neighborhood}, SP.</p>
         </div>
         <div className="text-sm">
           <p className="text-xs font-bold tracking-[0.2em] text-red uppercase">Contato</p>
