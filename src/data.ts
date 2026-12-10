@@ -85,13 +85,26 @@ export const FLASH = {
 };
 
 /**
- * Artes disponíveis: lidas automaticamente de src/assets/disponiveis/ (jpg, png ou webp).
- * Para atualizar, basta colocar/remover imagens nessa pasta — a ordem segue o nome do arquivo.
+ * Artes disponíveis: o Nyzan atualiza pelo painel (/painel) e elas ficam no R2 da Cloudflare.
+ * Se a API não responder (ex.: rodando local com `npm run dev`), usa as artes iniciais de public/disponiveis-base.
  */
-const disponiveis = import.meta.glob("./assets/disponiveis/*.{webp,jpg,jpeg,png}", { eager: true, import: "default" }) as Record<string, string>;
-export const DISPONIVEIS: { title: string; src: string }[] = Object.keys(disponiveis)
-  .sort()
-  .map((k) => ({ title: "Arte disponível", src: disponiveis[k] }));
+export type Disponivel = { title: string; src: string };
+export async function loadDisponiveis(): Promise<Disponivel[]> {
+  const toItems = (srcs: string[]) => srcs.map((src) => ({ title: "Arte disponível", src }));
+  try {
+    const r = await fetch("/api/disponiveis");
+    if (r.ok) return toItems(((await r.json()) as { src: string }[]).map((i) => i.src));
+  } catch {
+    /* cai para as artes iniciais */
+  }
+  try {
+    const r = await fetch("/disponiveis-base/manifest.json");
+    if (r.ok) return toItems(((await r.json()) as string[]).map((f) => `/disponiveis-base/${f}`));
+  } catch {
+    /* sem artes */
+  }
+  return [];
+}
 
 /** Fotos do estúdio (vazio = quadros "em breve"). */
 export const STUDIO_PHOTOS: { src?: string; label: string; jp: string }[] = [

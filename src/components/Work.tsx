@@ -1,9 +1,10 @@
 import { ChevronLeft, ChevronRight, Tag, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { CATEGORIES, type Category, DISPONIVEIS, FLASH, SITE, whatsapp, WORKS } from "@/data";
+import { CATEGORIES, type Category, type Disponivel, FLASH, loadDisponiveis, SITE, whatsapp, WORKS } from "@/data";
 import { cn, InkButton, InstagramIcon, PlaceholderPanel, Reveal, SectionHead } from "./ui";
 
 const INITIAL = 12;
+const STEP = 12;
 
 /** Número de colunas do mosaico conforme a largura da tela. */
 function useColumns() {
@@ -20,12 +21,20 @@ function useColumns() {
 /** Cap. 03 — galeria de trabalhos com filtro e visualização ampliada. */
 export function Work() {
   const [filter, setFilter] = useState<Category | "todos">("todos");
-  const [showAll, setShowAll] = useState(false);
+  const [shown, setShown] = useState(INITIAL);
   const [open, setOpen] = useState<number | null>(null);
   const [openDisp, setOpenDisp] = useState<number | null>(null);
+  const [disponiveis, setDisponiveis] = useState<Disponivel[]>([]);
+  useEffect(() => {
+    let alive = true;
+    loadDisponiveis().then((d) => alive && setDisponiveis(d));
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   const list = useMemo(() => WORKS.filter((w) => (filter === "todos" ? !w.repeat : w.category === filter)), [filter]);
-  const visible = showAll ? list : list.slice(0, INITIAL);
+  const visible = list.slice(0, shown);
   const cols = useColumns();
 
   return (
@@ -53,7 +62,7 @@ export function Work() {
                   aria-selected={filter === c.id}
                   onClick={() => {
                     setFilter(c.id);
-                    setShowAll(false);
+                    setShown(INITIAL);
                   }}
                   className={cn(
                     "flex items-baseline gap-2 border-2 border-ink px-3.5 py-2 text-xs font-bold tracking-[0.14em] uppercase transition-[transform,background,color]",
@@ -76,12 +85,12 @@ export function Work() {
               <ul key={c} className="flex min-w-0 flex-1 flex-col gap-3 md:gap-4">
                 {visible.map((w, i) =>
                   i % cols !== c ? null : (
-                    <Reveal as="li" key={w.src} delay={c * 80} className="group relative overflow-hidden border-[3px] border-ink bg-ink">
+                    <li key={w.src} style={{ animationDelay: `${(i % STEP) * 40}ms` }} className="fade-up group relative overflow-hidden border-[3px] border-ink bg-ink">
                       <button type="button" onClick={() => setOpen(i)} className="block w-full" aria-label={`Ampliar: ${w.title}`}>
                         <img src={w.src} alt={`Tatuagem — ${w.title}`} loading="lazy" className="block w-full transition-transform duration-500 group-hover:scale-[1.04]" />
                       </button>
                       <span className="pointer-events-none absolute bottom-0 left-0 bg-ink px-2.5 py-1 text-[0.65rem] font-bold tracking-[0.14em] text-paper uppercase">{w.title}</span>
-                    </Reveal>
+                    </li>
                   ),
                 )}
               </ul>
@@ -92,6 +101,17 @@ export function Work() {
             <PlaceholderPanel tone="light" label="Fotos chegando — enquanto isso, veja no Instagram" jp={CATEGORIES.find((c) => c.id === filter)?.jp} />
           </div>
         )}
+
+        <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          {list.length > shown && (
+            <InkButton variant="paper" onClick={() => setShown((n) => n + STEP)}>
+              Ver mais ({list.length - shown})
+            </InkButton>
+          )}
+          <a href={SITE.instagramHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 border-b-2 border-red pb-0.5 text-sm font-bold tracking-[0.16em] uppercase hover:text-red">
+            <InstagramIcon className="size-4" /> Mais trabalhos no Instagram
+          </a>
+        </div>
 
         {/* destaque "Disponíveis" */}
         <Reveal className="relative mt-16 overflow-hidden border-[3px] border-ink bg-ink p-7 text-paper shadow-[8px_8px_0_0_var(--c-red)] md:p-10">
@@ -113,9 +133,9 @@ export function Work() {
                 </InkButton>
               </div>
             </div>
-            {DISPONIVEIS.length > 0 && (
+            {disponiveis.length > 0 && (
               <ul className="mt-9 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-                {DISPONIVEIS.map((d, i) => (
+                {disponiveis.map((d, i) => (
                   <li key={d.src}>
                     <button
                       type="button"
@@ -135,20 +155,10 @@ export function Work() {
           </div>
         </Reveal>
 
-        <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          {list.length > INITIAL && !showAll && (
-            <InkButton variant="paper" onClick={() => setShowAll(true)}>
-              Ver mais
-            </InkButton>
-          )}
-          <a href={SITE.instagramHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 border-b-2 border-red pb-0.5 text-sm font-bold tracking-[0.16em] uppercase hover:text-red">
-            <InstagramIcon className="size-4" /> Mais trabalhos no Instagram
-          </a>
-        </div>
       </div>
 
       {open !== null && visible[open] && <Lightbox items={visible} index={open} onChange={setOpen} />}
-      {openDisp !== null && DISPONIVEIS[openDisp] && <Lightbox items={DISPONIVEIS} index={openDisp} onChange={setOpenDisp} />}
+      {openDisp !== null && disponiveis[openDisp] && <Lightbox items={disponiveis} index={openDisp} onChange={setOpenDisp} />}
     </section>
   );
 }
