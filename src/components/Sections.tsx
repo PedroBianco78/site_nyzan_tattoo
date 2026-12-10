@@ -103,10 +103,13 @@ export function Artist() {
           <Reveal delay={100}>
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-paper/75">
               <p>
-                Tatuador versátil, apaixonado por anime, games e cultura pop — e que transita com a mesma segurança pelo realismo, pelo black work e pelas peças
-                delicadas.
+                Sou tatuador, apaixonado por anime, games e cultura pop, mas minha paixão pela arte vai muito além desse universo. Transito por diferentes estilos,
+                sempre buscando evoluir e explorar novas possibilidades.
               </p>
-              <p>Seja um personagem favorito ou uma ideia só sua, cada projeto é desenhado do zero, pensando no seu corpo e na história que você quer contar.</p>
+              <p>
+                Seja um personagem favorito ou uma ideia totalmente original, cada projeto é desenvolvido do zero, respeitando a anatomia do seu corpo e a história que
+                você deseja contar através da tatuagem.
+              </p>
             </div>
           </Reveal>
 
