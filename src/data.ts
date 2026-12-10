@@ -81,8 +81,17 @@ export const WORKS: Work[] = (() => {
 /** Destaque "Disponíveis" do Instagram: artes que o Nyzan quer tatuar para o portfólio, com valor mais baixo. */
 export const FLASH = {
   title: "Artes disponíveis",
-  text: "Artes que o Nyzan está com vontade de tatuar para o portfólio — por isso saem com valor especial, mais em conta. Curtiu alguma? Chama antes que alguém leve.",
+  text: "Artes que estou com vontade de tatuar para meu portfólio. Por isso saem com um valor especial. Curtiu alguma? Me chame antes que alguém leve.",
 };
+
+/**
+ * Artes disponíveis: lidas automaticamente de src/assets/disponiveis/ (jpg, png ou webp).
+ * Para atualizar, basta colocar/remover imagens nessa pasta — a ordem segue o nome do arquivo.
+ */
+const disponiveis = import.meta.glob("./assets/disponiveis/*.{webp,jpg,jpeg,png}", { eager: true, import: "default" }) as Record<string, string>;
+export const DISPONIVEIS: { title: string; src: string }[] = Object.keys(disponiveis)
+  .sort()
+  .map((k) => ({ title: "Arte disponível", src: disponiveis[k] }));
 
 /** Fotos do estúdio (vazio = quadros "em breve"). */
 export const STUDIO_PHOTOS: { src?: string; label: string; jp: string }[] = [

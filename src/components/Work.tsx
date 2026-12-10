@@ -1,7 +1,6 @@
 import { ChevronLeft, ChevronRight, Tag, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { CATEGORIES, type Category, FLASH, SITE, whatsapp, WORKS } from "@/data";
-import arteDisponivel from "@/assets/arte-disponivel-1.webp";
+import { CATEGORIES, type Category, DISPONIVEIS, FLASH, SITE, whatsapp, WORKS } from "@/data";
 import { cn, InkButton, InstagramIcon, PlaceholderPanel, Reveal, SectionHead } from "./ui";
 
 const INITIAL = 12;
@@ -23,6 +22,7 @@ export function Work() {
   const [filter, setFilter] = useState<Category | "todos">("todos");
   const [showAll, setShowAll] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
+  const [openDisp, setOpenDisp] = useState<number | null>(null);
 
   const list = useMemo(() => WORKS.filter((w) => (filter === "todos" ? !w.repeat : w.category === filter)), [filter]);
   const visible = showAll ? list : list.slice(0, INITIAL);
@@ -97,10 +97,7 @@ export function Work() {
         <Reveal className="relative mt-16 overflow-hidden border-[3px] border-ink bg-ink p-7 text-paper shadow-[8px_8px_0_0_var(--c-red)] md:p-10">
           <div className="speedlines pointer-events-none absolute inset-0 text-paper/[0.06]" />
           <span className="sfx absolute top-4 right-5 z-10 rotate-6 text-4xl text-yellow md:text-6xl">Livre!</span>
-          <div className="relative grid items-center gap-8 md:grid-cols-[auto_1fr]">
-            <div className="mx-auto w-48 rotate-[-3deg] border-[3px] border-paper shadow-[6px_6px_0_0_var(--c-red)] md:w-56">
-              <img src={arteDisponivel} alt="Exemplo de arte disponível do Nyzan: personagem de anime em preto e vermelho" loading="lazy" className="block aspect-[653/830] w-full object-cover" />
-            </div>
+          <div className="relative">
             <div>
               <p className="flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-red uppercase">
                 <Tag className="size-4" /> Valor especial <span className="font-jp tracking-[0.15em] text-paper/50">特別</span>
@@ -116,6 +113,25 @@ export function Work() {
                 </InkButton>
               </div>
             </div>
+            {DISPONIVEIS.length > 0 && (
+              <ul className="mt-9 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+                {DISPONIVEIS.map((d, i) => (
+                  <li key={d.src}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenDisp(i)}
+                      aria-label={`Ampliar ${d.title} ${i + 1}`}
+                      className={cn(
+                        "block w-full border-[3px] border-paper bg-white shadow-[5px_5px_0_0_var(--c-red)] transition-transform hover:-translate-y-1 hover:rotate-0",
+                        i % 2 ? "rotate-1" : "-rotate-1",
+                      )}
+                    >
+                      <img src={d.src} alt={`${d.title} ${i + 1}`} loading="lazy" className="block aspect-[3/5] w-full object-contain" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </Reveal>
 
@@ -132,11 +148,12 @@ export function Work() {
       </div>
 
       {open !== null && visible[open] && <Lightbox items={visible} index={open} onChange={setOpen} />}
+      {openDisp !== null && DISPONIVEIS[openDisp] && <Lightbox items={DISPONIVEIS} index={openDisp} onChange={setOpenDisp} />}
     </section>
   );
 }
 
-function Lightbox({ items, index, onChange }: { items: typeof WORKS; index: number; onChange: (i: number | null) => void }) {
+function Lightbox({ items, index, onChange }: { items: { title: string; src: string }[]; index: number; onChange: (i: number | null) => void }) {
   const go = useCallback((d: number) => onChange((index + d + items.length) % items.length), [index, items.length, onChange]);
   const [touch, setTouch] = useState<number | null>(null);
 
