@@ -84,7 +84,7 @@ function HeroPanels() {
       {/* foto principal: trabalho do Nyzan */}
       <figure className="absolute top-[7%] right-[4%] w-[74%] rotate-2 [filter:drop-shadow(10px_10px_0_var(--c-red))]">
         <div className="border-[3px] border-paper bg-ink">
-          <img src={heroTigre} alt="Tatuagem de tigre em realismo com flor vermelha, feita pelo Nyzan" className="block aspect-[910/1088] w-full object-cover" fetchPriority="high" />
+          <img src={heroTigre} alt="Tatuagem de tigre em realismo com flor vermelha, feita pelo Nyzan" className="block aspect-[4/5] w-full object-cover" fetchPriority="high" />
         </div>
         <figcaption className="absolute -bottom-4 right-4 border-2 border-ink bg-paper px-3 py-1 text-[0.65rem] font-bold tracking-[0.18em] text-ink uppercase shadow-[3px_3px_0_0_var(--c-ink)]">
           Realismo <span className="font-jp text-red">写実</span>
@@ -94,7 +94,7 @@ function HeroPanels() {
       {/* quadro pequeno */}
       <figure className="absolute bottom-[-4%] left-[1%] w-[50%] -rotate-3 lg:left-[-6%] [filter:drop-shadow(6px_6px_0_var(--c-paper))]">
         <div className="panel-alt overflow-hidden border-[3px] border-ink bg-paper">
-          <img src={heroAnime} alt="Tatuagem de anime feita pelo Nyzan, com olhos vermelhos" className="block aspect-[680/740] w-full object-cover" />
+          <img src={heroAnime} alt="Tatuagem de anime (Itachi, de Naruto) feita pelo Nyzan" className="block aspect-[900/980] w-full object-cover" />
         </div>
         <figcaption className="absolute top-2 left-2 flex items-baseline gap-1.5 bg-ink px-2 py-1 text-paper">
           <span className="text-[0.6rem] font-bold tracking-[0.25em] uppercase">Anime</span>
